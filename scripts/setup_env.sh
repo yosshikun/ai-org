@@ -25,7 +25,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 PINNED_IMAGE="python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
 
 if ! command -v python3 >/dev/null 2>&1; then
-  echo "ERROR: python3 (3.10+) is required." >&2
+  echo "ERROR: python3 (3.9+) is required." >&2
   exit 1
 fi
 

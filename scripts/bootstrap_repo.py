@@ -85,7 +85,8 @@ def bootstrap(target_dir, ai_org_root, force=False, dry_run=False):
         print(f"[{action}] {dest}")
         if not dry_run:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(content, encoding="utf-8", newline="\n")
+            with dest.open("w", encoding="utf-8", newline="\n") as fh:
+                fh.write(content)
     return 0
 
 

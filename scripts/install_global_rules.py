@@ -110,6 +110,12 @@ def plan_targets(home_dir, repo_root, targets, include_skills):
     return ops
 
 
+def write_utf8_lf(dest, content):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+
+
 def run_install(ops, dry_run):
     for kind, dest, payload in ops:
         if kind == "upsert_rule":
@@ -118,23 +124,20 @@ def run_install(ops, dry_run):
             status = "UNCHANGED" if existing == new_text else ("UPDATE" if dest.exists() else "CREATE")
             print(f"[{status}] {dest}")
             if not dry_run and existing != new_text:
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text(new_text, encoding="utf-8", newline="\n")
+                write_utf8_lf(dest, new_text)
         elif kind == "write_dedicated_rule":
             existing = dest.read_text(encoding="utf-8") if dest.exists() else ""
             status = "UNCHANGED" if existing == payload else ("UPDATE" if dest.exists() else "CREATE")
             print(f"[{status}] {dest}")
             if not dry_run and existing != payload:
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text(payload, encoding="utf-8", newline="\n")
+                write_utf8_lf(dest, payload)
         elif kind == "copy_skill":
             src_text = payload.read_text(encoding="utf-8")
             existing = dest.read_text(encoding="utf-8") if dest.exists() else ""
             status = "UNCHANGED" if existing == src_text else ("UPDATE" if dest.exists() else "CREATE")
             print(f"[{status}] {dest}")
             if not dry_run and existing != src_text:
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                dest.write_text(src_text, encoding="utf-8", newline="\n")
+                write_utf8_lf(dest, src_text)
     return 0
 
 
@@ -186,7 +189,7 @@ def run_uninstall(ops, dry_run):
             else:
                 print(f"[CLEAN] {dest} (preserved user content)")
                 if not dry_run:
-                    dest.write_text(updated, encoding="utf-8", newline="\n")
+                    write_utf8_lf(dest, updated)
         else:
             print(f"[REMOVE] {dest}")
             if not dry_run:

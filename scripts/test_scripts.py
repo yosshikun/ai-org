@@ -142,6 +142,24 @@ class CheckGateEnvTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, msg=r.stderr)
         self.assertIn("agent_files: OK", r.stdout)
 
+    def test_scripts_python39_compatible_no_write_text_newline(self):
+        import ast
+
+        for py_path in sorted((REPO_ROOT / "scripts").glob("*.py")):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            for node in ast.walk(tree):
+                if (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and node.func.attr == "write_text"
+                ):
+                    kw_names = {kw.arg for kw in node.keywords}
+                    self.assertNotIn(
+                        "newline",
+                        kw_names,
+                        f"{py_path.name}:{node.lineno} uses Path.write_text(newline=...) which fails on Python 3.9",
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
