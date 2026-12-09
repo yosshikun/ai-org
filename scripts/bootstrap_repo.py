@@ -1,18 +1,30 @@
 #!/usr/bin/env python3
-"""Bootstrap another repository with ai-org multi-agent governance conventions.
+"""Bootstrap one or more repositories with ai-org multi-agent governance conventions.
 
 Copies vendor-neutral AGENTS.md (referencing yosshikun/ai-org), CLAUDE.md,
 .agents/skills/ai-org/SKILL.md, .claude/skills/ai-org/SKILL.md, and
-.claude/settings.json as regular files (no symlinks). Never overwrites existing
-files unless --force is passed.
+.claude/settings.json as regular files (no symlinks). Python 3.9+ compatible.
+
+Modes:
+  - Default: skips any file that already exists.
+  - --merge: preserves existing AGENTS.md, CLAUDE.md, and .claude/settings.json
+    by prepending a managed ai-org block / merging required keys idempotently.
+  - --force: overwrites target files completely.
 """
 import argparse
 import json
 import pathlib
+import re
 import sys
 
+BEGIN_MARKER = "<!-- BEGIN AI-ORG REPO RULE (managed by yosshikun/ai-org) -->"
+END_MARKER = "<!-- END AI-ORG REPO RULE -->"
+BLOCK_RE = re.compile(
+    re.escape(BEGIN_MARKER) + r".*?" + re.escape(END_MARKER) + r"\n*",
+    re.DOTALL,
+)
 
-REPO_AGENTS_TEMPLATE = """# AGENTS.md — `ai-org` 規約準拠プロジェクト
+REPO_AGENTS_BODY = """# AGENTS.md — `ai-org` 規約準拠プロジェクト
 
 このリポジトリは `yosshikun/ai-org` の憲章（`CHARTER.md`）・運用モデル（`org/OPERATING_MODEL.md`）の基準に沿って開発・運用します。
 
@@ -22,16 +34,14 @@ REPO_AGENTS_TEMPLATE = """# AGENTS.md — `ai-org` 規約準拠プロジェク�
 - **役割分離（RT-14）:** 可能な限り Builder（実装）と Verifier（検証）を別コンテキストで分離する。ただし最終強制力は GitHub Ruleset と CI が担う。
 - **未達・制約の明示（M7）:** 未検証・未稼働の仕組みを実現済みとして報告しない。
 - **禁止物:** シークレット混入、シンボリックリンク、`__pycache__/`・`*.pyc`（Python は `python3 -B` / `PYTHONDONTWRITEBYTECODE=1`）。
-- **知識還元（M5）:** 再利用可能な教訓や重要な検証結果は `yosshikun/ai-org` の `state/knowledge.md` / `state/ledger.jsonl` へ還元を提案する。
-"""
+- **知識還元（M5）:** 再利用可能な教訓や重要な検証結果は `yosshikun/ai-org` の `state/knowledge.md` / `state/ledger.jsonl` へ還元を提案する。"""
 
-REPO_CLAUDE_TEMPLATE = """# CLAUDE.md
+REPO_CLAUDE_BODY = """# CLAUDE.md — `ai-org` 規約連携
 
 @AGENTS.md
 
 - プロジェクトスキル `/ai-org`（`.claude/skills/ai-org/SKILL.md`）を利用できます。
-- `.claude/settings.json` で `PYTHONDONTWRITEBYTECODE=1` と `.github/**` 等編集時の確認を設定しています。
-"""
+- `.claude/settings.json` で `PYTHONDONTWRITEBYTECODE=1` と `.github/**` 等編集時の確認を設定しています。"""
 
 REPO_CLAUDE_SETTINGS = {
     "env": {
@@ -53,55 +63,136 @@ def repo_root_from_script():
     return pathlib.Path(__file__).resolve().parent.parent
 
 
-def bootstrap(target_dir, ai_org_root, force=False, dry_run=False):
+def write_utf8_lf(dest, content):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with dest.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(content)
+
+
+def managed_block(body):
+    return f"{BEGIN_MARKER}\n{body.strip()}\n{END_MARKER}\n"
+
+
+def upsert_top_block(existing_text, block):
+    normalized = existing_text.replace("\r\n", "\n")
+    if BEGIN_MARKER in normalized and END_MARKER in normalized:
+        updated = BLOCK_RE.sub(block + "\n", normalized, count=1)
+        return updated.rstrip("\n") + "\n"
+    if not normalized.strip():
+        return block
+    return block + "\n" + normalized.lstrip("\n")
+
+
+def merge_claude_settings(existing_text):
+    obj = json.loads(existing_text)
+    if not isinstance(obj, dict):
+        raise ValueError("settings.json root is not a JSON object")
+    env = obj.setdefault("env", {})
+    if not isinstance(env, dict):
+        raise ValueError("settings.json 'env' is not an object")
+    env.setdefault("PYTHONDONTWRITEBYTECODE", "1")
+    perms = obj.setdefault("permissions", {})
+    if not isinstance(perms, dict):
+        raise ValueError("settings.json 'permissions' is not an object")
+    ask = perms.setdefault("ask", [])
+    if not isinstance(ask, list):
+        raise ValueError("settings.json 'permissions.ask' is not a list")
+    for rule in REPO_CLAUDE_SETTINGS["permissions"]["ask"]:
+        if rule not in ask:
+            ask.append(rule)
+    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+
+def bootstrap_one(target_dir, ai_org_root, force=False, merge=False, dry_run=False):
     target = pathlib.Path(target_dir).expanduser().resolve()
     if not target.is_dir():
-        raise FileNotFoundError(f"Target directory does not exist: {target}")
+        print(f"ERROR: Target directory does not exist: {target}", file=sys.stderr)
+        return 2
+    if target == ai_org_root.resolve():
+        print(f"[SKIP] {target} is the ai-org repository itself (already configured).")
+        return 0
 
-    files = [
-        (target / "AGENTS.md", REPO_AGENTS_TEMPLATE),
-        (target / "CLAUDE.md", REPO_CLAUDE_TEMPLATE),
-        (
-            target / ".agents" / "skills" / "ai-org" / "SKILL.md",
-            (ai_org_root / ".agents" / "skills" / "ai-org" / "SKILL.md").read_text(encoding="utf-8"),
-        ),
-        (
-            target / ".claude" / "skills" / "ai-org" / "SKILL.md",
-            (ai_org_root / ".claude" / "skills" / "ai-org" / "SKILL.md").read_text(encoding="utf-8"),
-        ),
-        (
-            target / ".claude" / "settings.json",
-            json.dumps(REPO_CLAUDE_SETTINGS, indent=2, ensure_ascii=False) + "\n",
-        ),
-    ]
+    agents_block = managed_block(REPO_AGENTS_BODY)
+    claude_block = managed_block(REPO_CLAUDE_BODY)
+    default_settings = json.dumps(REPO_CLAUDE_SETTINGS, indent=2, ensure_ascii=False) + "\n"
+
+    codex_skill = (ai_org_root / ".agents" / "skills" / "ai-org" / "SKILL.md").read_text(encoding="utf-8")
+    claude_skill = (ai_org_root / ".claude" / "skills" / "ai-org" / "SKILL.md").read_text(encoding="utf-8")
 
     mode = " (dry-run)" if dry_run else ""
-    print(f"== ai-org bootstrap{mode} -> {target} ==")
-    for dest, content in files:
-        if dest.exists() and not force:
-            print(f"[SKIP] {dest} (already exists; pass --force to overwrite)")
+    strategy = "force" if force else ("merge" if merge else "safe")
+    print(f"== ai-org bootstrap [{strategy}]{mode} -> {target} ==")
+
+    items = [
+        ("markdown", target / "AGENTS.md", agents_block),
+        ("markdown", target / "CLAUDE.md", claude_block),
+        ("skill", target / ".agents" / "skills" / "ai-org" / "SKILL.md", codex_skill),
+        ("skill", target / ".claude" / "skills" / "ai-org" / "SKILL.md", claude_skill),
+        ("settings", target / ".claude" / "settings.json", default_settings),
+    ]
+
+    for kind, dest, payload in items:
+        if not dest.exists():
+            print(f"[CREATE] {dest}")
+            if not dry_run:
+                write_utf8_lf(dest, payload)
             continue
-        action = "OVERWRITE" if dest.exists() else "CREATE"
-        print(f"[{action}] {dest}")
-        if not dry_run:
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            with dest.open("w", encoding="utf-8", newline="\n") as fh:
-                fh.write(content)
+
+        existing = dest.read_text(encoding="utf-8")
+        if force:
+            status = "UNCHANGED" if existing == payload else "OVERWRITE"
+            print(f"[{status}] {dest}")
+            if not dry_run and existing != payload:
+                write_utf8_lf(dest, payload)
+            continue
+
+        if not merge:
+            print(f"[SKIP] {dest} (already exists; pass --merge or --force)")
+            continue
+
+        if kind == "markdown":
+            merged = upsert_top_block(existing, payload)
+            status = "UNCHANGED" if existing == merged else "MERGE"
+            print(f"[{status}] {dest}")
+            if not dry_run and existing != merged:
+                write_utf8_lf(dest, merged)
+        elif kind == "skill":
+            status = "UNCHANGED" if existing == payload else "UPDATE"
+            print(f"[{status}] {dest}")
+            if not dry_run and existing != payload:
+                write_utf8_lf(dest, payload)
+        elif kind == "settings":
+            try:
+                merged = merge_claude_settings(existing)
+            except (ValueError, json.JSONDecodeError) as e:
+                print(f"[SKIP] {dest} (cannot safely merge existing JSON: {e})")
+                continue
+            status = "UNCHANGED" if existing == merged else "MERGE"
+            print(f"[{status}] {dest}")
+            if not dry_run and existing != merged:
+                write_utf8_lf(dest, merged)
     return 0
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Bootstrap another repository with ai-org multi-agent rules and skills.")
-    ap.add_argument("target_dir", help="Path to target repository directory")
+    ap = argparse.ArgumentParser(description="Bootstrap one or more repositories with ai-org multi-agent rules and skills.")
+    ap.add_argument("target_dirs", nargs="+", help="Path(s) to target repository directories")
+    ap.add_argument("--merge", action="store_true", help="Non-destructively prepend/merge into existing AGENTS.md, CLAUDE.md, and .claude/settings.json")
     ap.add_argument("--force", action="store_true", help="Overwrite existing files")
     ap.add_argument("--dry-run", action="store_true", help="Show planned actions without writing files")
     args = ap.parse_args(argv)
 
-    try:
-        return bootstrap(args.target_dir, repo_root_from_script(), force=args.force, dry_run=args.dry_run)
-    except FileNotFoundError as e:
-        print(f"ERROR: {e}", file=sys.stderr)
+    if args.merge and args.force:
+        print("ERROR: --merge and --force cannot be combined.", file=sys.stderr)
         return 2
+
+    ai_org_root = repo_root_from_script()
+    rc = 0
+    for d in args.target_dirs:
+        sub_rc = bootstrap_one(d, ai_org_root, force=args.force, merge=args.merge, dry_run=args.dry_run)
+        if sub_rc != 0:
+            rc = sub_rc
+    return rc
 
 
 if __name__ == "__main__":

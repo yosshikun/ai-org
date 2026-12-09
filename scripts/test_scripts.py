@@ -129,6 +129,47 @@ class BootstrapRepoTest(unittest.TestCase):
             links = [p for p in target.rglob("*") if p.is_symlink()]
             self.assertEqual(links, [])
 
+    def test_bootstrap_merge_preserves_existing_and_is_idempotent(self):
+        with tempfile.TemporaryDirectory(prefix="ai-org-merge-") as td1, tempfile.TemporaryDirectory(
+            prefix="ai-org-merge2-"
+        ) as td2:
+            t1, t2 = pathlib.Path(td1), pathlib.Path(td2)
+            (t1 / "AGENTS.md").write_text("# Existing Repo Rules\nKeep me.\n", encoding="utf-8")
+            (t1 / "CLAUDE.md").write_text("# Existing Claude Notes\nKeep claude.\n", encoding="utf-8")
+            (t1 / ".claude").mkdir(parents=True, exist_ok=True)
+            (t1 / ".claude" / "settings.json").write_text(
+                json.dumps({"env": {"CUSTOM_VAR": "yes"}, "permissions": {"ask": ["Bash(rm -rf *)"]}}, indent=2) + "\n",
+                encoding="utf-8",
+            )
+
+            # Multi-directory + self-skip
+            rc = bootstrap_repo.main(["--merge", str(t1), str(t2), str(REPO_ROOT)])
+            self.assertEqual(rc, 0)
+
+            agents_txt = (t1 / "AGENTS.md").read_text(encoding="utf-8")
+            self.assertTrue(agents_txt.startswith(bootstrap_repo.BEGIN_MARKER))
+            self.assertIn("# Existing Repo Rules\nKeep me.", agents_txt)
+
+            claude_txt = (t1 / "CLAUDE.md").read_text(encoding="utf-8")
+            self.assertIn("@AGENTS.md", claude_txt)
+            self.assertIn("# Existing Claude Notes\nKeep claude.", claude_txt)
+
+            merged_settings = json.loads((t1 / ".claude" / "settings.json").read_text(encoding="utf-8"))
+            self.assertEqual(merged_settings["env"]["CUSTOM_VAR"], "yes")
+            self.assertEqual(merged_settings["env"]["PYTHONDONTWRITEBYTECODE"], "1")
+            self.assertIn("Bash(rm -rf *)", merged_settings["permissions"]["ask"])
+            self.assertIn("Edit(./.github/**)", merged_settings["permissions"]["ask"])
+
+            # Second directory also created
+            self.assertTrue((t2 / "AGENTS.md").is_file())
+            self.assertTrue((t2 / "CLAUDE.md").is_file())
+
+            # Idempotent re-run
+            snap1 = {str(p.relative_to(t1)): p.read_bytes() for p in t1.rglob("*") if p.is_file()}
+            self.assertEqual(bootstrap_repo.main(["--merge", str(t1)]), 0)
+            snap2 = {str(p.relative_to(t1)): p.read_bytes() for p in t1.rglob("*") if p.is_file()}
+            self.assertEqual(snap1, snap2)
+
 
 class CheckGateEnvTest(unittest.TestCase):
     def test_check_env_runs_cleanly(self):
