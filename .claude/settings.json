@@ -1,0 +1,16 @@
+{
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "permissions": {
+    "ask": [
+      "Edit(./CHARTER.md)",
+      "Edit(./governance/**)",
+      "Edit(./.github/**)",
+      "Edit(./CODEOWNERS)",
+      "Edit(./docs/CODEOWNERS)",
+      "Edit(./.gitmodules)",
+      "Edit(./.gitattributes)"
+    ]
+  }
+}

@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 gate-report.json
+CLAUDE.local.md
+.claude/settings.local.json
+.codex/local/

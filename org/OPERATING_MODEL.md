@@ -5,26 +5,33 @@
 |---|---|---|
 | 人間（目的・制約・予算・権限） | `CHARTER.md`（人間専用パス） | `gate.py` が変更を FAIL、GitHub Ruleset が未通過マージを拒否 |
 | 独立ガバナンス・実行制御基盤 | GitHub Ruleset（`main` + `v*` タグ）+ `quality-gate`（`pull_request_target`, SHA 固定）+ `governance/*` | AI トークンに `Administration` / `Workflows` 書込権限が無いこと（人間設定後・実測で確認） |
-| 統括エージェント | メインの Antigravity セッション（`ai-org` skill） | 統括の PR も同一ゲートを通過。バイパス権なし |
+| 統括エージェント | メインセッション（Antigravity / OpenAI Codex / Claude Code 等。`AGENTS.md`・`CLAUDE.md`・`ai-org` skill 準拠） | 統括の PR も同一ゲートを通過。バイパス権なし |
 | 独立品質保証系（統括も監査対象） | ①決定論的 CI ゲート（`gate.py`） ②新規コンテキスト Verifier ③Red Team | ①は AI 非依存・最終判定。②③はバイアス低減・欠陥発見 |
-| 価値創出機能（課題発見〜統合） | Builder（`self` サブエージェント）、調査は `research` / `market-scout` | 固定部署を作らず工程＋既存 Skill で動的編成 |
+| 価値創出機能（課題発見〜統合） | Builder（各ツールの新規コンテキストサブエージェント / 別セッション）、調査は読取専用エージェント | 固定部署を作らず工程＋既存 Skill で動的編成 |
 | 独立検証機能 | 実装前ロック済み `acceptance/`、外部 `ground_truth/`、ケース単位回帰ラチェット、反例探索 | 既存ケース変更不可、コンテナは `src/` のみ読取専用マウント、合格ケースの後退禁止 |
 | 適応的な実行・品質制御 | §3 の判定表 | ゲート結果（数値）と反例のみで分岐 |
 | 成果物・現実環境での実証 | `projects/*/ground_truth/`（公的・外部データ）を CI で 100% 照合 | ロック済み（高保証案件では AI 非読取の別リポジトリ保管を推奨） |
 | 組織・能力の自己改善 | `experiments/<YYYYMMDD-id>/`（仮説・指標・前後比較・証拠）、監査保全ロールバックで復元（§5） | `org/`・`knowledge.md` 変更には実験記録追加をゲートで強制。過去 `README.md` / `evidence/` はロック |
 | 共通情報・状態管理基盤 | Git（`state/ledger.jsonl` 厳格追記専用、`state/knowledge.md`）、CI Artifact | 追記専用・LF 終端・JSON object 形式をゲートで強制 |
 
-> **信頼境界の明示（RT-14）:** 同一 VM 上では全サブエージェントが同一 OS ユーザー（`antigravity`）・同一トークンを共有するため、
-> プロンプト上の役割分離は**偶発的バイアス・確証バイアス・コンテキスト汚染の低減**には有効だが、悪意ある統括 AI との共謀は防げない。
+> **信頼境界の明示（RT-14）:** 同一マシン上では全サブエージェントが同一 OS ユーザー・同一トークンを共有するため、
+> プロンプト上の役割分離やクライアント設定（`.claude/settings.json` 等）は**偶発的バイアス・確証バイアス・誤編集の低減**には有効だが、悪意ある統括 AI との共謀は防げない。
 > 悪意や逸脱に対する強制力は、**GitHub 側の Ruleset + 権限非対称トークン + `gate.py`（決定論的 CI）**が担う。
 
-## 2. 既存 Antigravity Skills との連携（重複排除）
-独自ルールを増やさず、実証済みの既存 Skill を各工程にそのまま割り当てる:
+## 2. マルチエージェント対応 & 既存 Skills 連携（重複排除）
+特定ベンダーに固定せず、`AGENTS.md` を共通正本として各エージェントの標準入口へ橋渡しする（シンボリックリンクは `gate.py` で禁止のため通常ファイルを使用）:
+- **OpenAI Codex（CLI / Web）:** `AGENTS.md` + `.agents/skills/ai-org/SKILL.md`（`$ai-org`）
+- **Claude Code（CLI / Desktop / Web）:** `CLAUDE.md`（`@AGENTS.md` を読込）+ `.claude/skills/ai-org/SKILL.md`（`/ai-org`）+ `.claude/agents/{builder,verifier,red-team}.md` + `.claude/settings.json`
+- **Antigravity / その他（Cursor・Gemini CLI 等）:** `AGENTS.md` + `.agents/skills/ai-org/SKILL.md` + 環境固有の実証済み Skill
+- **共通ローカル実行:** `bash scripts/setup_env.sh`（環境準備）および `python3 -B scripts/check_gate.py`（信頼済み base 側 `gate.py` の事前実行）
+
+Antigravity 等で既存 Skill が利用できる環境では、独自ルールを増やさず各工程にそのまま割り当てる:
 - 課題発見・目的理解・設計: `brainstorming` / `writing-plans`
 - 市場・競合・一次情報調査: `market-scout`（読取専用・URL 必須）
 - 制作・実装: `test-driven-development` / `systematic-debugging` / `web-app-development`
 - 検証・レビュー: `verification-before-completion` / `requesting-code-review` / `b2c-evaluator`（B2C UI 案件）
 - 並列実行・ブランチ統合: `subagent-driven-development` / `finishing-a-development-branch`
+
 
 ## 3. 標準フロー（1課題）
 1. **Spec**（統括）: 人間の意図 → `SPEC.md` + `project.json`。曖昧な点があれば人間に確認（1回にまとめる）。

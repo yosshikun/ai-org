@@ -1,0 +1,37 @@
+Recorded at: 2026-12-09T06:03:27Z (UTC)
+Base commit: f299ffdba76c357c8e6a4e47ccd8ca2e20fd8df3
+
+1. Schema & static checks:
+   - JSON OK: .claude/settings.json keys=['env', 'permissions']
+   - JSON OK: .devcontainer/devcontainer.json keys=['containerEnv', 'features', 'image', 'name', 'postCreateCommand']
+   - FRONTMATTER OK: .agents/skills/ai-org/SKILL.md
+   - FRONTMATTER OK: .claude/skills/ai-org/SKILL.md
+   - FRONTMATTER OK: .claude/agents/builder.md
+   - FRONTMATTER OK: .claude/agents/verifier.md
+   - FRONTMATTER OK: .claude/agents/red-team.md
+   - bash -n scripts/setup_env.sh: exit 0
+   - SYMLINKS: 0
+
+2. setup_env.sh output:
+   - python3: 3.12.16 (PYTHONDONTWRITEBYTECODE=1)
+   - docker: OK (daemon 29.10.0)
+   - sandbox_image: PRESENT (python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016)
+   - agent_files: OK (all present)
+   - remote_rulesets: 0 total, active=[]
+
+3. Negative pre-check (before adding experiments/20261208-multi-agent-env/README.md):
+   - Command: python3 -B scripts/check_gate.py --sandbox docker
+   - Result: FAIL (rc=1), finding: ORG_EXPERIMENT_REQUIRED on org/OPERATING_MODEL.md only (0 other violations)
+
+4. Unit tests:
+   - Command: python3 -B -m unittest governance/test_gate.py -v
+   - Result: Ran 24 tests in 35.383s -> OK (rc=0)
+
+5. Positive pre-check (after adding experiment record and ledger entry):
+   - Command: python3 -B scripts/check_gate.py --sandbox docker
+   - Output:
+     [local pre-check (non-authoritative)] base=main (f299ffdba76c) sandbox=docker
+     ## Quality gate v0.2: **PASS** (sandbox=docker)
+     changed: +13 ~4 -0
+     - PASS `projects/jp-holidays/acceptance/cases.jsonl`: 397/397 (base 1.0, min 1.0, 0.826s)
+     EXIT_CODE=0
