@@ -24,6 +24,8 @@
 - **Claude Code（CLI / Desktop / Web）:** `CLAUDE.md`（`@AGENTS.md` を読込）+ `.claude/skills/ai-org/SKILL.md`（`/ai-org`）+ `.claude/agents/{builder,verifier,red-team}.md` + `.claude/settings.json`
 - **Antigravity / その他（Cursor・Gemini CLI 等）:** `AGENTS.md` + `.agents/skills/ai-org/SKILL.md` + 環境固有の実証済み Skill
 - **共通ローカル実行:** `bash scripts/setup_env.sh`（環境準備）および `python3 -B scripts/check_gate.py`（信頼済み base 側 `gate.py` の事前実行）
+- **全環境・全案件の入口統一（グローバルルール）:** `templates/GLOBAL_RULE.md` を正本とし、`python3 -B scripts/install_global_rules.py` で各 PC の Claude Code / Codex CLI / Antigravity グローバル設定へ導入。別リポジトリで作業する場合は `python3 -B scripts/bootstrap_repo.py <dir>` で規約を持ち込む（ただし機械的強制力は GitHub Ruleset + CI が担う）。
+
 
 Antigravity 等で既存 Skill が利用できる環境では、独自ルールを増やさず各工程にそのまま割り当てる:
 - 課題発見・目的理解・設計: `brainstorming` / `writing-plans`

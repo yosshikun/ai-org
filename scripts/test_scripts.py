@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""Unit tests for ai-org cross-agent scripts (stdlib only, no bytecode)."""
+import json
+import pathlib
+import subprocess
+import sys
+import tempfile
+import unittest
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import bootstrap_repo  # noqa: E402
+import install_global_rules  # noqa: E402
+
+
+class InstallGlobalRulesTest(unittest.TestCase):
+    def test_install_check_idempotent_preserve_and_uninstall(self):
+        with tempfile.TemporaryDirectory(prefix="ai-org-home-") as td:
+            home = pathlib.Path(td)
+            claude_md = home / ".claude" / "CLAUDE.md"
+            claude_md.parent.mkdir(parents=True, exist_ok=True)
+            claude_md.write_text("# My Personal Notes\nKeep this untouched.\n", encoding="utf-8")
+
+            # Dry-run writes nothing
+            rc = install_global_rules.main(["--home", str(home), "--dry-run"])
+            self.assertEqual(rc, 0)
+            self.assertFalse((home / ".codex" / "AGENTS.md").exists())
+            self.assertEqual(
+                claude_md.read_text(encoding="utf-8"),
+                "# My Personal Notes\nKeep this untouched.\n",
+            )
+
+            # Check fails before install
+            self.assertEqual(install_global_rules.main(["--home", str(home), "--check"]), 1)
+
+            # Install default targets (claude, codex, antigravity)
+            self.assertEqual(install_global_rules.main(["--home", str(home)]), 0)
+
+            # Check passes after install
+            self.assertEqual(install_global_rules.main(["--home", str(home), "--check"]), 0)
+
+            # Existing user notes preserved AFTER top-priority managed block
+            merged = claude_md.read_text(encoding="utf-8")
+            self.assertTrue(merged.startswith(install_global_rules.BEGIN_MARKER))
+            self.assertIn("# My Personal Notes\nKeep this untouched.", merged)
+            self.assertLess(merged.index(install_global_rules.END_MARKER), merged.index("# My Personal Notes"))
+
+            # Antigravity dedicated rule has always_on frontmatter
+            ag_rule = home / ".gemini" / "config" / "rules" / "ai-org-global.md"
+            ag_text = ag_rule.read_text(encoding="utf-8")
+            self.assertTrue(ag_text.startswith("---\ntrigger: always_on\n"))
+            self.assertIn("yosshikun/ai-org", ag_text)
+
+            # Skills copied as regular files (no symlinks)
+            for rel in (
+                ".claude/skills/ai-org/SKILL.md",
+                ".agents/skills/ai-org/SKILL.md",
+                ".gemini/config/skills/ai-org/SKILL.md",
+            ):
+                p = home / rel
+                self.assertTrue(p.is_file(), f"missing skill: {rel}")
+                self.assertFalse(p.is_symlink(), f"symlink forbidden: {rel}")
+
+            # Re-running is idempotent
+            before_snapshot = {
+                str(p.relative_to(home)): p.read_bytes()
+                for p in home.rglob("*")
+                if p.is_file()
+            }
+            self.assertEqual(install_global_rules.main(["--home", str(home)]), 0)
+            after_snapshot = {
+                str(p.relative_to(home)): p.read_bytes()
+                for p in home.rglob("*")
+                if p.is_file()
+            }
+            self.assertEqual(before_snapshot, after_snapshot)
+
+            # Uninstall preserves personal notes and removes managed files
+            self.assertEqual(install_global_rules.main(["--home", str(home), "--uninstall"]), 0)
+            self.assertEqual(
+                claude_md.read_text(encoding="utf-8"),
+                "# My Personal Notes\nKeep this untouched.\n",
+            )
+            self.assertFalse((home / ".codex" / "AGENTS.md").exists())
+            self.assertFalse(ag_rule.exists())
+            self.assertFalse((home / ".claude" / "skills" / "ai-org" / "SKILL.md").exists())
+
+    def test_all_targets_includes_gemini_cli_and_no_skills(self):
+        with tempfile.TemporaryDirectory(prefix="ai-org-home-") as td:
+            home = pathlib.Path(td)
+            rc = install_global_rules.main(["--home", str(home), "--targets", "all", "--no-skills"])
+            self.assertEqual(rc, 0)
+            self.assertTrue((home / ".gemini" / "GEMINI.md").is_file())
+            self.assertFalse((home / ".claude" / "skills" / "ai-org" / "SKILL.md").exists())
+            self.assertEqual(
+                install_global_rules.main(["--home", str(home), "--targets", "all", "--no-skills", "--check"]),
+                0,
+            )
+
+
+class BootstrapRepoTest(unittest.TestCase):
+    def test_bootstrap_creates_files_and_respects_existing(self):
+        with tempfile.TemporaryDirectory(prefix="ai-org-target-") as td:
+            target = pathlib.Path(td)
+            existing_agents = target / "AGENTS.md"
+            existing_agents.write_text("# Custom Repo Agents\n", encoding="utf-8")
+
+            # Dry-run does not create files
+            self.assertEqual(bootstrap_repo.main([str(target), "--dry-run"]), 0)
+            self.assertFalse((target / "CLAUDE.md").exists())
+
+            # Normal run skips existing AGENTS.md and creates the rest
+            self.assertEqual(bootstrap_repo.main([str(target)]), 0)
+            self.assertEqual(existing_agents.read_text(encoding="utf-8"), "# Custom Repo Agents\n")
+            self.assertTrue((target / "CLAUDE.md").is_file())
+            self.assertIn("@AGENTS.md", (target / "CLAUDE.md").read_text(encoding="utf-8"))
+            self.assertTrue((target / ".agents" / "skills" / "ai-org" / "SKILL.md").is_file())
+            self.assertTrue((target / ".claude" / "skills" / "ai-org" / "SKILL.md").is_file())
+
+            settings = json.loads((target / ".claude" / "settings.json").read_text(encoding="utf-8"))
+            self.assertEqual(settings["env"]["PYTHONDONTWRITEBYTECODE"], "1")
+
+            # Force overwrites existing AGENTS.md
+            self.assertEqual(bootstrap_repo.main([str(target), "--force"]), 0)
+            self.assertIn("yosshikun/ai-org", existing_agents.read_text(encoding="utf-8"))
+
+            # Zero symlinks created
+            links = [p for p in target.rglob("*") if p.is_symlink()]
+            self.assertEqual(links, [])
+
+
+class CheckGateEnvTest(unittest.TestCase):
+    def test_check_env_runs_cleanly(self):
+        r = subprocess.run(
+            [sys.executable, "-B", str(REPO_ROOT / "scripts" / "check_gate.py"), "--check-env"],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(r.returncode, 0, msg=r.stderr)
+        self.assertIn("agent_files: OK", r.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,27 @@
+Recorded at: 2026-12-09T22:34:00Z (UTC)
+Base commit: d2aaabd
+
+1. Bash syntax check:
+   - bash -n scripts/install_global_rules.sh -> exit 0
+
+2. Script unit tests (python3 -B -m unittest scripts/test_scripts.py -v):
+   - test_bootstrap_creates_files_and_respects_existing ... ok
+   - test_check_env_runs_cleanly ... ok
+   - test_all_targets_includes_gemini_cli_and_no_skills ... ok
+   - test_install_check_idempotent_preserve_and_uninstall ... ok
+   - Ran 4 tests in 1.197s -> OK (rc=0)
+
+3. Antigravity account skill update:
+   - update_skill("ai-org") -> status: updated
+
+4. Shell wrapper dry-run:
+   - bash scripts/install_global_rules.sh --dry-run --home <tmp> -> exit 0 (6 planned CREATE targets)
+
+5. Docker-sandboxed local pre-check gate:
+   - Command: python3 -B scripts/check_gate.py --sandbox docker
+   - Output:
+     [local pre-check (non-authoritative)] base=main (d2aaabd02108) sandbox=docker
+     ## Quality gate v0.2: **PASS** (sandbox=docker)
+     changed: +7 ~3 -0
+     - PASS `projects/jp-holidays/acceptance/cases.jsonl`: 397/397 (base 1.0, min 1.0, 0.919s)
+     GATE_EXIT=0
