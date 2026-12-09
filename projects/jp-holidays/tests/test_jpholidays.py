@@ -209,7 +209,7 @@ class TestHolidayRules(unittest.TestCase):
         self.assertHoliday("1999-10-11", "休日")
         self.assertHoliday("2000-10-09", "体育の日")
         self.assertHoliday("2000-10-10", "-")
-        self.assertHoliday("2019-10-14", "体育の日")
+        self.assertHoliday("2019-10-14", "体育の日（スポーツの日）")
         self.assertHoliday("2022-10-10", "スポーツの日")
 
         # Mountain Day
@@ -261,7 +261,7 @@ class TestHolidayRules(unittest.TestCase):
         self.assertHoliday("2019-04-28", "-")
         self.assertHoliday("2019-04-29", "昭和の日")
         self.assertHoliday("2019-04-30", "休日")
-        self.assertHoliday("2019-05-01", "休日")
+        self.assertHoliday("2019-05-01", "休日（祝日扱い）")
         self.assertHoliday("2019-05-02", "休日")
         self.assertHoliday("2019-05-03", "憲法記念日")
         self.assertHoliday("2019-05-04", "みどりの日")
@@ -269,7 +269,7 @@ class TestHolidayRules(unittest.TestCase):
         self.assertHoliday("2019-05-06", "休日")
         self.assertHoliday("2019-05-07", "-")
         self.assertHoliday("2019-10-21", "-")
-        self.assertHoliday("2019-10-22", "休日")
+        self.assertHoliday("2019-10-22", "休日（祝日扱い）")
         self.assertHoliday("2019-10-23", "-")
 
     def test_equinox_boundary_years_and_invariant(self) -> None:
