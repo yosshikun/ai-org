@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "verdict": "PASS",
+  "sandbox": "docker",
+  "timestamp_utc": "2026-12-09T03:14:57Z",
+  "gate_sha256": "125b81272b7527c877d295e69ab654f7294da0f9de2665dfe36842f223f33b26",
+  "provenance": {
+    "base_sha": "7704dd0c2894275751a34ec84844cb05ff8c77bd",
+    "head_sha": "e59a05b5fb8c126b0b313d54ca1dcb0874f5502e",
+    "repository": null,
+    "pr_number": null,
+    "github_run_id": null,
+    "github_run_attempt": null,
+    "note": "Only the GitHub Actions job status & artifact tied to github_run_id are authoritative."
+  },
+  "changed": {
+    "added": [
+      "projects/jp-holidays/src/jpholidays.py",
+      "projects/jp-holidays/tests/test_jpholidays.py"
+    ],
+    "modified": [
+      ".git"
+    ],
+    "deleted": []
+  },
+  "findings": [],
+  "checks": [
+    {
+      "project": "jp-holidays",
+      "check": "projects/jp-holidays/acceptance/cases.jsonl",
+      "passed": 397,
+      "total": 397,
+      "rate": 1.0,
+      "base_rate": null,
+      "min_rate": 1.0,
+      "returncode": 0,
+      "seconds": 0.723,
+      "regressed_sample": [],
+      "base_error": null,
+      "status": "PASS",
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "total_cases": 397,
+  "in_holdout_1955_2027": 361,
+  "future_2028_2099": 36,
+  "exact_match": 358,
+  "mismatches": [
+    {
+      "date": "2019-05-01",
+      "verifier": "休日",
+      "official": "休日（祝日扱い）"
+    },
+    {
+      "date": "2019-10-14",
+      "verifier": "体育の日",
+      "official": "体育の日（スポーツの日）"
+    },
+    {
+      "date": "2019-10-22",
+      "verifier": "休日",
+      "official": "休日（祝日扱い）"
+    }
+  ]
+}

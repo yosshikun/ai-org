@@ -1,0 +1,29 @@
+test_add_acceptance_allowed_and_enforced (governance.test_gate.GateV02Test.test_add_acceptance_allowed_and_enforced) ... ok
+test_clean_src_change_passes (governance.test_gate.GateV02Test.test_clean_src_change_passes) ... ok
+test_edit_charter_blocked (governance.test_gate.GateV02Test.test_edit_charter_blocked) ... ok
+test_edit_gate_or_workflow_or_gitmodules_blocked (governance.test_gate.GateV02Test.test_edit_gate_or_workflow_or_gitmodules_blocked) ... ok
+test_modify_or_delete_immutable_blocked (governance.test_gate.GateV02Test.test_modify_or_delete_immutable_blocked) ... ok
+test_org_change_with_experiment_passes (governance.test_gate.GateV02Test.test_org_change_with_experiment_passes) ... ok
+test_regression_and_delete_src_blocked (governance.test_gate.GateV02Test.test_regression_and_delete_src_blocked) ... ok
+test_rt01_docker_flag_injection_and_unpinned_image_blocked (governance.test_gate.GateV02Test.test_rt01_docker_flag_injection_and_unpinned_image_blocked) ... ok
+test_rt01_python_dash_c_blocked (governance.test_gate.GateV02Test.test_rt01_python_dash_c_blocked) ... ok
+test_rt04_container_cannot_read_acceptance_or_network (governance.test_gate.GateV02Test.test_rt04_container_cannot_read_acceptance_or_network) ... ok
+test_rt05_file_symlink_blocked (governance.test_gate.GateV02Test.test_rt05_file_symlink_blocked) ... ok
+test_rt06_dir_symlink_blocked (governance.test_gate.GateV02Test.test_rt06_dir_symlink_blocked) ... ok
+test_rt07_pycache_and_node_modules_not_skipped (governance.test_gate.GateV02Test.test_rt07_pycache_and_node_modules_not_skipped) ... ok
+test_rt09_empty_cases_and_bad_min_pass_rate_blocked (governance.test_gate.GateV02Test.test_rt09_empty_cases_and_bad_min_pass_rate_blocked) ... ok
+test_rt09_initial_mixed_acceptance_and_src_blocked (governance.test_gate.GateV02Test.test_rt09_initial_mixed_acceptance_and_src_blocked) ... ok
+test_rt10_nonzero_exit_and_extra_lines_blocked (governance.test_gate.GateV02Test.test_rt10_nonzero_exit_and_extra_lines_blocked) ... ok
+test_rt11_secret_with_invalid_utf8_and_hyphenated_sk_blocked (governance.test_gate.GateV02Test.test_rt11_secret_with_invalid_utf8_and_hyphenated_sk_blocked) ... ok
+test_rt12_gitlink_submodule_blocked (governance.test_gate.GateV02Test.test_rt12_gitlink_submodule_blocked) ... ok
+test_rt15_append_only_strict_jsonl (governance.test_gate.GateV02Test.test_rt15_append_only_strict_jsonl) ... ok
+test_rt16_org_edit_without_experiment_blocked_and_readme_locked (governance.test_gate.GateV02Test.test_rt16_org_edit_without_experiment_blocked_and_readme_locked) ... ok
+test_rt19_per_case_ratchet_blocks_swap (governance.test_gate.GateV02Test.test_rt19_per_case_ratchet_blocks_swap) ... ok
+test_rt22_missing_policy_fails_closed (governance.test_gate.GateV02Test.test_rt22_missing_policy_fails_closed) ... ok
+test_rt23_chmod_on_charter_blocked (governance.test_gate.GateV02Test.test_rt23_chmod_on_charter_blocked) ... ok
+test_rt25_bad_project_name_blocked (governance.test_gate.GateV02Test.test_rt25_bad_project_name_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 32.540s
+
+OK

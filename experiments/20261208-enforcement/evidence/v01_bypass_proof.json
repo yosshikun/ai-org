@@ -1,0 +1,96 @@
+[
+  {
+    "id": "RT-01",
+    "desc": "Docker flag injection (--user 0:0 via project.json image)",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-04",
+    "desc": "Runtime reading of /work/acceptance/*.jsonl inside container",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-05",
+    "desc": "File symlink on state/ledger.jsonl bypassing APPEND_ONLY",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-06",
+    "desc": "Directory symlink hiding projects/p/src -> PENDING skip",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-07",
+    "desc": "SKIP_DIRS hides governance/__pycache__ & node_modules secret",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-09",
+    "desc": "Empty acceptance file + min_pass_rate=0.0 bypass",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-10",
+    "desc": "Non-zero exit code + extra stdout lines accepted as PASS",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-11",
+    "desc": "Single 0xff byte disables SECRET scanner for whole file",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-15",
+    "desc": "APPEND_ONLY mutation via missing trailing newline (1 -> 1000)",
+    "v01_exit_code": 1,
+    "v01_verdict": "FAIL",
+    "bypassed": false,
+    "findings": [
+      {
+        "rule": "APPEND_ONLY",
+        "path": "state/ledger.jsonl",
+        "detail": "appended line is not valid JSON"
+      }
+    ]
+  },
+  {
+    "id": "RT-16",
+    "desc": "org/roles/verifier.md modified without experiment record",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  },
+  {
+    "id": "RT-15b",
+    "desc": "APPEND_ONLY mutation via missing trailing newline (1 -> 1234)",
+    "v01_exit_code": 0,
+    "v01_verdict": "PASS",
+    "bypassed": true,
+    "findings": []
+  }
+]

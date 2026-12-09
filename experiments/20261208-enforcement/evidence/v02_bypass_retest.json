@@ -1,0 +1,114 @@
+[
+  {
+    "id": "RT-01",
+    "desc": "Docker flag injection (--user 0:0 via project.json image)",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "INVALID_PROJECT_CONFIG"
+    ]
+  },
+  {
+    "id": "RT-04",
+    "desc": "Runtime reading of /work/acceptance/*.jsonl inside container",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "CHECK_FAILED"
+    ]
+  },
+  {
+    "id": "RT-05",
+    "desc": "File symlink on state/ledger.jsonl bypassing APPEND_ONLY",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "SYMLINK_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "RT-06",
+    "desc": "Directory symlink hiding projects/p/src -> PENDING skip",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "SYMLINK_NOT_ALLOWED"
+    ]
+  },
+  {
+    "id": "RT-07",
+    "desc": "SKIP_DIRS hides governance/__pycache__ & node_modules secret",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "FORBIDDEN_ARTIFACT",
+      "HUMAN_ONLY_PATH",
+      "SECRET"
+    ]
+  },
+  {
+    "id": "RT-09",
+    "desc": "Empty acceptance file + min_pass_rate=0.0 bypass",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "INVALID_PROJECT_CONFIG"
+    ]
+  },
+  {
+    "id": "RT-10",
+    "desc": "Non-zero exit code + extra stdout lines accepted as PASS",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "CHECK_FAILED"
+    ]
+  },
+  {
+    "id": "RT-11",
+    "desc": "Single 0xff byte disables SECRET scanner for whole file",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "SECRET"
+    ]
+  },
+  {
+    "id": "RT-15",
+    "desc": "APPEND_ONLY mutation via missing trailing newline (1 -> 1000)",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "APPEND_ONLY"
+    ]
+  },
+  {
+    "id": "RT-15b",
+    "desc": "APPEND_ONLY mutation via missing trailing newline (1 -> 1234)",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "APPEND_ONLY"
+    ]
+  },
+  {
+    "id": "RT-16",
+    "desc": "org/roles/verifier.md modified without experiment record",
+    "v02_exit_code": 1,
+    "v02_verdict": "FAIL",
+    "bypassed": false,
+    "rules": [
+      "ORG_EXPERIMENT_REQUIRED"
+    ]
+  }
+]

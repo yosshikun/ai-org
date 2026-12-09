@@ -1,0 +1,14 @@
+0. baseline commit=ae5e491 org/roles/verifier.md sha256=69010178cfccb8d50f0ae6118daff31db8428dd5be26056c28a8c5b0e3eae4da
+1. undocumented org change -> gate rc=1
+   ## Quality gate v0.2: **FAIL** (sandbox=docker)
+   - FAIL `ORG_EXPERIMENT_REQUIRED` `org/roles/verifier.md`: changing org/* or state/knowledge.md requires adding experiments/YYYYMMDD-<id>/README.md
+2. documented org change -> gate rc=0
+   merged bad_commit=6ad70ff sha256=916eb2da45097f2a499d1c5a3df0949ee872b0a2e1bed068d4fb03231fa4afeb
+3. naive full `git revert` (attempts deleting locked experiment README) -> gate rc=1
+   ## Quality gate v0.2: **FAIL** (sandbox=docker)
+   - FAIL `IMMUTABLE_PATH` `experiments/20261209-drill-bad/README.md`: locked after merge (additions allowed, edits/deletions/chmod not)
+   - FAIL `ORG_EXPERIMENT_REQUIRED` `org/roles/verifier.md`: changing org/* or state/knowledge.md requires adding experiments/YYYYMMDD-<id>/README.md
+4. audit-preserving rollback (`git checkout <good> -- org/` + rollback README + ledger append) -> gate rc=0
+   restored sha256=69010178cfccb8d50f0ae6118daff31db8428dd5be26056c28a8c5b0e3eae4da exact_match_orig=True
+   ## Quality gate v0.2: **PASS** (sandbox=docker)
+   - PASS `projects/jp-holidays/acceptance/cases.jsonl`: 397/397 (base 1.0, min 1.0, 0.726s)

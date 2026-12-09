@@ -1,0 +1,9 @@
+# HUMAN-ONLY paths. Any add/modify/delete/chmod fails the gate; only the human owner may merge
+# (see governance/HUMAN_SETUP.md). Patterns use fnmatch ("*" also matches "/").
+CHARTER.md
+governance/*
+.github/*
+.gitmodules
+.gitattributes
+CODEOWNERS
+docs/CODEOWNERS

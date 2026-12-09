@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "verdict": "FAIL",
+  "sandbox": "docker",
+  "timestamp_utc": "2026-12-09T03:15:50Z",
+  "gate_sha256": "125b81272b7527c877d295e69ab654f7294da0f9de2665dfe36842f223f33b26",
+  "provenance": {
+    "base_sha": "ae5e4913bbd7f4fa499fe12fea6c668639bf31ef",
+    "head_sha": "ae5e4913bbd7f4fa499fe12fea6c668639bf31ef",
+    "repository": null,
+    "pr_number": null,
+    "github_run_id": null,
+    "github_run_attempt": null,
+    "note": "Only the GitHub Actions job status & artifact tied to github_run_id are authoritative."
+  },
+  "changed": {
+    "added": [
+      "projects/jp-holidays/ground_truth/README.md",
+      "projects/jp-holidays/ground_truth/syukujitsu_1955_2027.jsonl"
+    ],
+    "modified": [
+      "projects/jp-holidays/acceptance/cases.jsonl",
+      "projects/jp-holidays/src/jpholidays.py"
+    ],
+    "deleted": [
+      ".git"
+    ]
+  },
+  "findings": [
+    {
+      "rule": "IMMUTABLE_PATH",
+      "path": "projects/jp-holidays/acceptance/cases.jsonl",
+      "detail": "locked after merge (additions allowed, edits/deletions/chmod not)"
+    }
+  ],
+  "checks": []
+}

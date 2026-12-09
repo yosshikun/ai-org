@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "verdict": "PASS",
+  "sandbox": "docker",
+  "timestamp_utc": "2026-12-09T03:15:53Z",
+  "gate_sha256": "125b81272b7527c877d295e69ab654f7294da0f9de2665dfe36842f223f33b26",
+  "provenance": {
+    "base_sha": null,
+    "head_sha": null,
+    "repository": null,
+    "pr_number": null,
+    "github_run_id": null,
+    "github_run_attempt": null,
+    "note": "Only the GitHub Actions job status & artifact tied to github_run_id are authoritative."
+  },
+  "changed": {
+    "added": [],
+    "modified": [],
+    "deleted": []
+  },
+  "findings": [],
+  "checks": [
+    {
+      "project": "jp-holidays",
+      "check": "projects/jp-holidays/acceptance/cases.jsonl",
+      "passed": 397,
+      "total": 397,
+      "rate": 1.0,
+      "base_rate": 1.0,
+      "min_rate": 1.0,
+      "returncode": 0,
+      "seconds": 0.728,
+      "regressed_sample": [],
+      "base_error": null,
+      "status": "PASS",
+      "failures": []
+    },
+    {
+      "project": "jp-holidays",
+      "check": "projects/jp-holidays/ground_truth/syukujitsu_1955_2027.jsonl",
+      "passed": 26663,
+      "total": 26663,
+      "rate": 1.0,
+      "base_rate": 1.0,
+      "min_rate": 1.0,
+      "returncode": 0,
+      "seconds": 0.799,
+      "regressed_sample": [],
+      "base_error": null,
+      "status": "PASS",
+      "failures": []
+    }
+  ]
+}

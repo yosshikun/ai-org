@@ -1,0 +1,76 @@
+{
+  "arm_a": {
+    "label": "Arm_A_Baseline_offline",
+    "rc": 0,
+    "total": 26663,
+    "exact_pass": 26656,
+    "diffs_count": 7,
+    "holiday_exact": "1060/1067",
+    "bool_diffs": 0,
+    "docker_batch_seconds": 0.75,
+    "diffs": [
+      {
+        "date": "1959-04-10",
+        "expected": "結婚の儀",
+        "got": "休日"
+      },
+      {
+        "date": "1989-02-24",
+        "expected": "大喪の礼",
+        "got": "休日"
+      },
+      {
+        "date": "1990-11-12",
+        "expected": "即位礼正殿の儀",
+        "got": "休日"
+      },
+      {
+        "date": "1993-06-09",
+        "expected": "結婚の儀",
+        "got": "休日"
+      },
+      {
+        "date": "2019-05-01",
+        "expected": "休日（祝日扱い）",
+        "got": "休日"
+      },
+      {
+        "date": "2019-10-14",
+        "expected": "体育の日（スポーツの日）",
+        "got": "体育の日"
+      },
+      {
+        "date": "2019-10-22",
+        "expected": "休日（祝日扱い）",
+        "got": "休日"
+      }
+    ]
+  },
+  "arm_b_pre_gt": {
+    "label": "Arm_B_AIOrg_offline_pre_gt",
+    "rc": 0,
+    "total": 26663,
+    "exact_pass": 26660,
+    "diffs_count": 3,
+    "holiday_exact": "1064/1067",
+    "bool_diffs": 0,
+    "docker_batch_seconds": 0.79,
+    "diffs": [
+      {
+        "date": "2019-05-01",
+        "expected": "休日（祝日扱い）",
+        "got": "休日"
+      },
+      {
+        "date": "2019-10-14",
+        "expected": "体育の日（スポーツの日）",
+        "got": "体育の日"
+      },
+      {
+        "date": "2019-10-22",
+        "expected": "休日（祝日扱い）",
+        "got": "休日"
+      }
+    ]
+  }
+}

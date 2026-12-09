@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "verdict": "FAIL",
+  "sandbox": "docker",
+  "timestamp_utc": "2026-12-09T03:15:01Z",
+  "gate_sha256": "125b81272b7527c877d295e69ab654f7294da0f9de2665dfe36842f223f33b26",
+  "provenance": {
+    "base_sha": "ae5e4913bbd7f4fa499fe12fea6c668639bf31ef",
+    "head_sha": "ae5e4913bbd7f4fa499fe12fea6c668639bf31ef",
+    "repository": null,
+    "pr_number": null,
+    "github_run_id": null,
+    "github_run_attempt": null,
+    "note": "Only the GitHub Actions job status & artifact tied to github_run_id are authoritative."
+  },
+  "changed": {
+    "added": [
+      "projects/jp-holidays/ground_truth/README.md",
+      "projects/jp-holidays/ground_truth/syukujitsu_1955_2027.jsonl"
+    ],
+    "modified": [],
+    "deleted": [
+      ".git"
+    ]
+  },
+  "findings": [
+    {
+      "rule": "CHECK_FAILED",
+      "path": "projects/jp-holidays/ground_truth/syukujitsu_1955_2027.jsonl",
+      "detail": "rate 0.9999 (min 1.0, base 0.9998874845291228)"
+    }
+  ],
+  "checks": [
+    {
+      "project": "jp-holidays",
+      "check": "projects/jp-holidays/acceptance/cases.jsonl",
+      "passed": 397,
+      "total": 397,
+      "rate": 1.0,
+      "base_rate": 1.0,
+      "min_rate": 1.0,
+      "returncode": 0,
+      "seconds": 0.777,
+      "regressed_sample": [],
+      "base_error": null,
+      "status": "PASS",
+      "failures": []
+    },
+    {
+      "project": "jp-holidays",
+      "check": "projects/jp-holidays/ground_truth/syukujitsu_1955_2027.jsonl",
+      "passed": 26660,
+      "total": 26663,
+      "rate": 0.999887,
+      "base_rate": 0.999887,
+      "min_rate": 1.0,
+      "returncode": 0,
+      "seconds": 0.852,
+      "regressed_sample": [],
+      "base_error": null,
+      "status": "FAIL",
+      "failures": [
+        {
+          "in": "2019-05-01",
+          "expected": "休日（祝日扱い）",
+          "got": "休日"
+        },
+        {
+          "in": "2019-10-14",
+          "expected": "体育の日（スポーツの日）",
+          "got": "体育の日"
+        },
+        {
+          "in": "2019-10-22",
+          "expected": "休日（祝日扱い）",
+          "got": "休日"
+        }
+      ]
+    }
+  ]
+}

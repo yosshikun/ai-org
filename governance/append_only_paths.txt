@@ -1,0 +1,2 @@
+# APPEND-ONLY JSONL logs: history may not be rewritten.
+state/ledger.jsonl

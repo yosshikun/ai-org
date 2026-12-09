@@ -1,0 +1,8 @@
+# LOCKED once merged: new files may be added, existing ones may not be modified, deleted, or chmodded.
+# Protects specs, configs, acceptance criteria, external ground truth, and experiment verdicts/evidence.
+projects/*/SPEC.md
+projects/*/project.json
+projects/*/acceptance/*
+projects/*/ground_truth/*
+experiments/*/README.md
+experiments/*/evidence/*
