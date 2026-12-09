@@ -1,0 +1,53 @@
+{
+  "recorded_at_utc": "2026-12-09T04:51:13Z",
+  "repository": "yosshikun/ai-org",
+  "bundle_name": "ai-org-public-ready.bundle",
+  "bundle_sha256": "503e491b830083a250d60b5edc0c6cfac47c6e172deffcf501d98c7429e5460c",
+  "pushed_refs": [
+    {
+      "ref": "refs/heads/main",
+      "sha": "e53cf682ead7e5d08dc61e7bcc51c3acdccfd255",
+      "type": "commit"
+    },
+    {
+      "ref": "refs/heads/proposal/jp-holidays-official-gt",
+      "sha": "551780358c6fb34711093549e1473f9b31827d7c",
+      "type": "commit"
+    },
+    {
+      "ref": "refs/tags/v0.3-verified",
+      "sha": "e53cf682ead7e5d08dc61e7bcc51c3acdccfd255",
+      "type": "commit"
+    }
+  ],
+  "workflow_push_probe": {
+    "path": ".github/workflows/quality-gate.yml",
+    "blob_sha": "d6a1456e71e9c5c8f1969bcaeef07091216e6de2",
+    "size_bytes": 2682,
+    "push_accepted_without_error": true,
+    "registered_workflow": {
+      "id": 446454149,
+      "name": "quality-gate",
+      "state": "active"
+    },
+    "rt02_status": "UNMITIGATED_RESIDUAL_RISK",
+    "implied_token_permission": "workflows:write"
+  },
+  "repo_snapshot_get": {
+    "private": false,
+    "visibility": "public",
+    "default_branch": "main",
+    "allow_forking": true,
+    "pushed_at": "2026-12-09T04:50:52Z",
+    "rulesets_count": 0,
+    "actions_permissions": {
+      "enabled": true,
+      "allowed_actions": "all",
+      "sha_pinning_required": false
+    },
+    "actions_workflow_permissions": {
+      "default_workflow_permissions": "read",
+      "can_approve_pull_request_reviews": false
+    }
+  }
+}
