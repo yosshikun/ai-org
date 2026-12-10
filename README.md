@@ -2,7 +2,7 @@
 
 人間の目的（`CHARTER.md`）の下で、AIが課題を自律的に遂行し、**AIが変更できない独立ゲート**で成果を判定する。
 
-> **現在の強制状態:** ローカル `gate.py` v0.2 + Docker 隔離は検証済み。GitHub リモートの Ruleset / CI 強制力は `governance/HUMAN_SETUP.md` の初回設定完了まで **未稼働**。
+> **現在の強制状態:** ローカル `gate.py` v0.2 + Docker 隔離は検証済み。GitHub リモートの Ruleset 2 本と Actions ポリシーは稼働中（2026-12-09 実測、`experiments/20261209-live-enforcement`）。ただし AI トークンの権限過大（RT-02）は未解消。
 
 | 読む順 | ファイル | 役割 |
 |---|---|---|

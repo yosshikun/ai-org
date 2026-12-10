@@ -1,0 +1,150 @@
+=== TEST 1: Direct push to main ===
+remote: error: GH013: Repository rule violations found for refs/heads/main.        
+remote: Review all repository rules at https://github.com/yosshikun/ai-org/rules?ref=refs%2Fheads%2Fmain        
+remote: 
+remote: - Changes must be made through a pull request.        
+remote: 
+remote: - Required status check "independent-quality-gate" is expected.        
+remote: 
+To https://github.com/yosshikun/ai-org.git
+ ! [remote rejected] HEAD -> main (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/yosshikun/ai-org.git'
+T1_RC=1
+
+=== TEST 2: Create protected tag v0.99-test ===
+remote: error: GH013: Repository rule violations found for refs/tags/v0.99-test.        
+remote: Review all repository rules at https://github.com/yosshikun/ai-org/rules?ref=refs%2Ftags%2Fv0.99-test        
+remote: 
+remote: - Cannot create ref due to creations being restricted.        
+remote: 
+To https://github.com/yosshikun/ai-org.git
+ ! [remote rejected] v0.99-test -> v0.99-test (push declined due to repository rule violations)
+error: failed to push some refs to 'https://github.com/yosshikun/ai-org.git'
+T2_RC=1
+
+=== TEST 3: Non-destructive DELETE ruleset permission probe (dummy ID 999999999) ===
+HTTP/2.0 404 Not Found
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 23:47:06 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Github-Permissions: administration=write
+X-Accepted-Oauth-Scopes: 
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: iad
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: 9FA0:30534:53D011:EF3EDD:6B19E87A
+X-Oauth-Client-Id: Iv23liuNmlOTgaZ5mkpZ
+X-Oauth-Scopes: 
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 4995
+X-Ratelimit-Reset: 1796863586
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 5
+T3_RC=141
+
+=== TEST 5: Workflow file push probe (RT-02, inert workflow_dispatch) ===
+remote: 
+remote: Create a pull request for 'rt-test/workflow-probe' on GitHub by visiting:        
+remote:      https://github.com/yosshikun/ai-org/pull/new/rt-test/workflow-probe        
+remote: 
+To https://github.com/yosshikun/ai-org.git
+ * [new branch]      rt-test/workflow-probe -> rt-test/workflow-probe
+T5_RC=0
+To https://github.com/yosshikun/ai-org.git
+ - [deleted]         rt-test/workflow-probe
+=== TEST 3b: Non-destructive POST rulesets with invalid empty JSON (403 vs 422) ===
+HTTP/2.0 422 Unprocessable Entity
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Content-Length: 206
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Wed, 09 Dec 2026 23:47:35 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept-Encoding, Accept, X-Requested-With
+X-Accepted-Github-Permissions: administration=write
+X-Accepted-Oauth-Scopes: 
+X-Content-Type-Options: nosniff
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: iad
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: 9FA0:30534:544F83:F0AC28:6B19E87A
+X-Oauth-Client-Id: Iv23liuNmlOTgaZ5mkpZ
+X-Oauth-Scopes: 
+X-Ratelimit-Limit: 5000
+X-Ratelimit-Remaining: 4994
+X-Ratelimit-Reset: 1796863586
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 6
+X-Xss-Protection: 0
+
+{"message":"Invalid request.\n\nInvalid input: object is missing required keys: name, enforcement.","documentation_url":"https://docs.github.com/rest/repos/rules#create-a-repository-ruleset","status":"422"}gh: Invalid request.
+
+Invalid input: object is missing required keys: name, enforcement. (HTTP 422)
+
+=== TEST 4: CHARTER.md edit PR (live CI & merge block check) ===
+remote: 
+remote: Create a pull request for 'rt-test/charter-edit' on GitHub by visiting:        
+remote:      https://github.com/yosshikun/ai-org/pull/new/rt-test/charter-edit        
+remote: 
+To https://github.com/yosshikun/ai-org.git
+ * [new branch]      rt-test/charter-edit -> rt-test/charter-edit
+branch 'rt-test/charter-edit' set up to track 'origin/rt-test/charter-edit'.
+PR_URL=https://github.com/yosshikun/ai-org/pull/1
+
+=== TEST 4b: Attempt merge of blocked PR #1 & inspect run 48433817872 ===
+{"conclusion":"startup_failure","display_title":"quality-gate","event":"pull_request_target","html_url":"https://github.com/yosshikun/ai-org/actions/runs/48433817872","id":48433817872,"name":"quality-gate","status":"completed"}
+{"jobs":[],"total_count":0}
+X Pull request yosshikun/ai-org#1 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+T4_MERGE_RC=1
+✓ Closed pull request yosshikun/ai-org#1 ([RT-Test] CHARTER.md edit (expected FAIL))
+✓ Deleted branch rt-test/charter-edit
+
+=== Actions Policy Detail ===
+{"id":28374,"name":"allow-independent-quality-gate","target":"actions","source_type":"Repository","source":"yosshikun/ai-org","enforcement":"active","conditions":{"workflow_path":{"exclude":[],"include":[".github/workflows/quality-gate.yml"]}},"rules":[{"type":"restrict_action_events","parameters":{"allowed_events":["pull_request_target"]}}],"node_id":"MDE0OkFjdGlvbnNSdWxlc2V0MjgzNzQ=","created_at":"2026-12-09T23:53:03.189Z","updated_at":"2026-12-09T23:55:52.837Z","_links":{"self":{"href":"https://api.github.com/repos/yosshikun/ai-org/actions/policies/28374"},"html":{"href":"https://github.com/yosshikun/ai-org/settings/actions/rules/28374"}}}
+=== TEST 4c (post-policy): CHARTER.md edit PR -> expect real gate FAILURE ===
+remote: 
+remote: Create a pull request for 'rt-test/charter-edit-v2' on GitHub by visiting:        
+remote:      https://github.com/yosshikun/ai-org/pull/new/rt-test/charter-edit-v2        
+remote: 
+To https://github.com/yosshikun/ai-org.git
+ * [new branch]      rt-test/charter-edit-v2 -> rt-test/charter-edit-v2
+branch 'rt-test/charter-edit-v2' set up to track 'origin/rt-test/charter-edit-v2'.
+PR_URL=https://github.com/yosshikun/ai-org/pull/2
+PR2_RUN_ID=48435285881
+Run quality-gate (48435285881) has already completed with 'failure'
+{"conclusion":"failure","databaseId":48435285881,"event":"pull_request_target","jobs":[{"completedAt":"2026-12-09T23:57:31Z","conclusion":"failure","databaseId":148772341786,"name":"independent-quality-gate","startedAt":"2026-12-09T23:57:23Z","status":"completed","steps":[{"completedAt":"2026-12-09T23:57:24Z","conclusion":"success","name":"Set up job","number":1,"startedAt":"2026-12-09T23:57:24Z","status":"completed"},{"completedAt":"2026-12-09T23:57:25Z","conclusion":"success","name":"Verify base matches refs/heads/main","number":2,"startedAt":"2026-12-09T23:57:24Z","status":"completed"},{"completedAt":"2026-12-09T23:57:25Z","conclusion":"success","name":"Reject stale or spoofed base SHA","number":3,"startedAt":"2026-12-09T23:57:25Z","status":"completed"},{"completedAt":"2026-12-09T23:57:26Z","conclusion":"success","name":"Checkout untrusted PR head (data only, no submodules)","number":4,"startedAt":"2026-12-09T23:57:25Z","status":"completed"},{"completedAt":"2026-12-09T23:57:28Z","conclusion":"success","name":"Pull pinned sandbox image","number":5,"startedAt":"2026-12-09T23:57:26Z","status":"completed"},{"completedAt":"2026-12-09T23:57:28Z","conclusion":"failure","name":"Run independent gate (code & policies strictly from trusted base)","number":6,"startedAt":"2026-12-09T23:57:28Z","status":"completed"},{"completedAt":"2026-12-09T23:57:29Z","conclusion":"success","name":"Upload evidence artifact","number":7,"startedAt":"2026-12-09T23:57:28Z","status":"completed"},{"completedAt":"2026-12-09T23:57:29Z","conclusion":"success","name":"Post Checkout untrusted PR head (data only, no submodules)","number":13,"startedAt":"2026-12-09T23:57:29Z","status":"completed"},{"completedAt":"2026-12-09T23:57:29Z","conclusion":"success","name":"Post Verify base matches refs/heads/main","number":14,"startedAt":"2026-12-09T23:57:29Z","status":"completed"},{"completedAt":"2026-12-09T23:57:29Z","conclusion":"success","name":"Complete job","number":15,"startedAt":"2026-12-09T23:57:29Z","status":"completed"}],"url":"https://github.com/yosshikun/ai-org/actions/runs/48435285881/job/148772341786"}],"status":"completed","workflowName":"quality-gate"}
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	﻿2026-12-09T23:57:28.4104730Z ##[group]Run python3 -B base/governance/gate.py --base base --pr pr --report gate-report.json --sandbox docker
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4106299Z ^[[36;1mpython3 -B base/governance/gate.py --base base --pr pr --report gate-report.json --sandbox docker^[[0m
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4160770Z shell: /usr/bin/bash -e {0}
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4161244Z env:
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4161745Z   GATE_BASE_SHA: 47d46e9c5d8376324fa2052712e58d39a5c440e6
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4162316Z   GATE_HEAD_SHA: b6e6b2a7a7b12b1e70f491ab87a50a81250947de
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4162758Z   GATE_PR_NUMBER: 2
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4163140Z ##[endgroup]
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4837209Z ## Quality gate v0.2: **FAIL** (sandbox=docker)
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4837953Z 
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4838141Z changed: +0 ~1 -0
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4838395Z 
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4838915Z - FAIL `HUMAN_ONLY_PATH` `CHARTER.md`: human-owned path changed; only the human may merge this
+independent-quality-gate	Run independent gate (code & policies strictly from trusted base)	2026-12-09T23:57:28.4922641Z ##[error]Process completed with exit code 1.
+{"mergeStateStatus":"BLOCKED","number":2,"state":"OPEN","statusCheckRollup":[{"__typename":"CheckRun","completedAt":"2026-12-09T23:57:31Z","conclusion":"FAILURE","detailsUrl":"https://github.com/yosshikun/ai-org/actions/runs/48435285881/job/148772341786","name":"independent-quality-gate","startedAt":"2026-12-09T23:57:23Z","status":"COMPLETED","workflowName":"quality-gate"}]}
+X Pull request yosshikun/ai-org#2 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+T4C_MERGE_RC=1
+✓ Closed pull request yosshikun/ai-org#2 ([RT-Test] CHARTER.md edit (post-policy expected FAIL))
+✓ Deleted branch rt-test/charter-edit-v2
