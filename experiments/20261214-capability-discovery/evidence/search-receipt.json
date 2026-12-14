@@ -1,0 +1,42 @@
+{
+  "releases": {
+    "queries": [
+      "site:openai.com GPT-6.3 Astra introducing December 11 2026 OpenAI Astra release model pricing",
+      "AI December 2026 model release December 7 13 official Qwen Kimi Google Gemini DeepSeek Meta Thinking Machines latest launch"
+    ],
+    "findings": [
+      {"url": "https://openai.com/index/introducing-gpt-6-3-astra/", "revision": "2026-12-11", "note": "OpenAIの公開発表。音声・動画入力とCodex persistent mode。"},
+      {"url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/", "revision": "2026-12-10", "note": "Googleがリアルタイム・バッチ用の新音声モデルを発表。"},
+      {"url": "https://huggingface.co/Qwen/Qwen4-35B-A3B", "revision": "2026-12-07-MTP", "note": "Qwenのモデルカード。MTPモジュール更新。"},
+      {"url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base", "revision": "2026-12-11", "note": "開発元の研究用マルチモーダルベースモデルの公開。"}
+    ]
+  },
+  "applications": {
+    "queries": [
+      "\"Astra 6.3\" AI model GitHub examples benchmarks Codex",
+      "GPT-6.3 Astra Blender video source prompt reproducible December 2026",
+      "GPT-6.3 Astra Blender Codex Note 日本語 初回 12月"
+    ],
+    "findings": [
+      {"url": "https://github.com/simonw/zero-likes", "revision": "2026-12-13", "note": "作者の動画とレンダリング実装。静止画とコードで動く画を構成。"},
+      {"url": "https://aividpipeline.com/blog/codex-blender-video", "revision": "2026-12-13", "note": "同じ3Dレンダーを英仏の多言語版で再利用。作者の素材と工程説明。"},
+      {"url": "https://github.com/mgwalkerjr95/ai-pcb-layout-boards#usb-c-to-nvme-adapter", "revision": "2026-12-12", "note": "作者が基板レイアウト、入力、DRCの結果を公開。実機検査は範囲外。"},
+      {"url": "https://note.com/saooooto/n/n95ec2e222103", "revision": "2026-12-14", "note": "日本語の制作者が途中成果、修正指示、再開と完成動画を記録。"}
+    ]
+  },
+  "methods": {
+    "queries": [
+      "AI coding agent capability reuse skill discovery benchmark December 2026 official OpenAI Anthropic GitHub agent skills",
+      "site:developers.openai.com/codex hooks UserPromptSubmit PreToolUse Exit 2 hooks.json Codex",
+      "site:code.claude.com docs hooks UserPromptSubmit exit 2 additionalContext",
+      "site:antigravity.google docs hooks UserPromptSubmit safeguards rules Antigravity agent"
+    ],
+    "findings": [
+      {"url": "https://arxiv.org/abs/2612.12725", "revision": "2612.12725", "note": "スキル内容の対照実験。ファイル探索支援の効果は課題に依存。"},
+      {"url": "https://arxiv.org/abs/2603.15401", "revision": "2603.15401", "note": "別のスキルベンチで広範に改善が生じる仮説への反例。"},
+      {"url": "https://learn.chatgpt.com/docs/hooks", "revision": "checked-2026-12-14", "note": "ローカルの信頼済みUserPromptSubmitとホスト型制約。"},
+      {"url": "https://code.claude.com/docs/en/hooks", "revision": "checked-2026-12-14", "note": "Claude Codeの対話信頼とUserPromptSubmit。"},
+      {"url": "https://antigravity.google/docs/hooks/", "revision": "checked-2026-12-14", "note": "ネイティブのSessionStartとPreInvocation。portable pluginは別仕様。"}
+    ]
+  }
+}

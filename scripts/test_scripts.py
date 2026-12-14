@@ -15,6 +15,28 @@ import install_global_rules  # noqa: E402
 
 
 class InstallGlobalRulesTest(unittest.TestCase):
+    def test_codex_existing_override_inherits_org_rule(self):
+        with tempfile.TemporaryDirectory(prefix="ai-org-home-override-") as td:
+            home = pathlib.Path(td)
+            override = home / ".codex" / "AGENTS.override.md"
+            override.parent.mkdir()
+            original = "# Previously effective global instructions\n"
+            override.write_text(original, encoding="utf-8")
+            options = ["--home", td, "--targets", "codex", "--no-skills"]
+            self.assertEqual(install_global_rules.main(options), 0)
+            installed = override.read_text(encoding="utf-8")
+            self.assertIn("組織必須の着手前確認と能力拡張", installed)
+            self.assertTrue(installed.endswith(original))
+            self.assertEqual(install_global_rules.main(options + ["--check"]), 0)
+            self.assertEqual(install_global_rules.main(options + ["--uninstall"]), 0)
+            self.assertEqual(override.read_text(encoding="utf-8"), original)
+
+    def test_reinstall_preserves_literal_windows_preflight_path(self):
+        old = install_global_rules.make_managed_block("old rule")
+        new = install_global_rules.make_managed_block(r"C:\Users\example\repo\org\CAPABILITY_DISCOVERY.md")
+        updated = install_global_rules.upsert_top_block(old + "\nuser content\n", new)
+        self.assertEqual(updated, new + "\nuser content\n")
+
     def test_install_check_idempotent_preserve_and_uninstall(self):
         with tempfile.TemporaryDirectory(prefix="ai-org-home-") as td:
             home = pathlib.Path(td)
@@ -43,6 +65,7 @@ class InstallGlobalRulesTest(unittest.TestCase):
             # Existing user notes preserved AFTER top-priority managed block
             merged = claude_md.read_text(encoding="utf-8")
             self.assertTrue(merged.startswith(install_global_rules.BEGIN_MARKER))
+            self.assertIn(str(REPO_ROOT / "org" / "CAPABILITY_DISCOVERY.md"), merged)
             self.assertIn("# My Personal Notes\nKeep this untouched.", merged)
             self.assertLess(merged.index(install_global_rules.END_MARKER), merged.index("# My Personal Notes"))
 
@@ -105,14 +128,22 @@ class BootstrapRepoTest(unittest.TestCase):
             target = pathlib.Path(td)
             existing_agents = target / "AGENTS.md"
             existing_agents.write_text("# Custom Repo Agents\n", encoding="utf-8")
+            override = target / "AGENTS.override.md"
+            override.write_text("# Existing override\n", encoding="utf-8")
 
             # Dry-run does not create files
             self.assertEqual(bootstrap_repo.main([str(target), "--dry-run"]), 0)
             self.assertFalse((target / "CLAUDE.md").exists())
 
-            # Normal run skips existing AGENTS.md and creates the rest
+            # Normal run inherits the mandatory rule while retaining project instructions.
             self.assertEqual(bootstrap_repo.main([str(target)]), 0)
-            self.assertEqual(existing_agents.read_text(encoding="utf-8"), "# Custom Repo Agents\n")
+            existing_text = existing_agents.read_text(encoding="utf-8")
+            self.assertTrue(existing_text.startswith(bootstrap_repo.BEGIN_MARKER))
+            self.assertTrue(existing_text.endswith("# Custom Repo Agents\n"))
+            self.assertIn("org/CAPABILITY_DISCOVERY.md", existing_text)
+            override_text = override.read_text(encoding="utf-8")
+            self.assertTrue(override_text.startswith(bootstrap_repo.BEGIN_MARKER))
+            self.assertTrue(override_text.endswith("# Existing override\n"))
             self.assertTrue((target / "CLAUDE.md").is_file())
             self.assertIn("@AGENTS.md", (target / "CLAUDE.md").read_text(encoding="utf-8"))
             self.assertTrue((target / ".agents" / "skills" / "ai-org" / "SKILL.md").is_file())
@@ -124,6 +155,7 @@ class BootstrapRepoTest(unittest.TestCase):
             # Force overwrites existing AGENTS.md
             self.assertEqual(bootstrap_repo.main([str(target), "--force"]), 0)
             self.assertIn("yosshikun/ai-org", existing_agents.read_text(encoding="utf-8"))
+            self.assertTrue(override.read_text(encoding="utf-8").endswith("# Existing override\n"))
 
             # Zero symlinks created
             links = [p for p in target.rglob("*") if p.is_symlink()]
@@ -148,6 +180,7 @@ class BootstrapRepoTest(unittest.TestCase):
 
             agents_txt = (t1 / "AGENTS.md").read_text(encoding="utf-8")
             self.assertTrue(agents_txt.startswith(bootstrap_repo.BEGIN_MARKER))
+            self.assertIn("org/CAPABILITY_DISCOVERY.md", agents_txt)
             self.assertIn("# Existing Repo Rules\nKeep me.", agents_txt)
 
             claude_txt = (t1 / "CLAUDE.md").read_text(encoding="utf-8")

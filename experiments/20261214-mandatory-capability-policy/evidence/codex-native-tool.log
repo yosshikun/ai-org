@@ -1,0 +1,9 @@
+unbound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 2}]
+unbound process_exit 0
+probe review 668e5f90ae634e97ac9d87197495d517
+record_exit 0
+bound model_response I’ll make the single requested shell call.
+bound tool_exit 0 output NATIVE-TOOL-READY
+bound model_response NATIVE-READY
+bound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 0}, {'event': 'PreToolUse', 'decision_exit': 0}]
+bound process_exit 0

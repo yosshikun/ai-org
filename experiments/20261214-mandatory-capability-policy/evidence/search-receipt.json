@@ -1,0 +1,20 @@
+{
+  "releases": {
+    "queries": ["December 14 2026 latest AI model release OpenAI GPT 6.3 Astra Anthropic Google December 14 2026 official"],
+    "findings": [{"url":"https://help.openai.com/en/articles/9624314-model-release-notes","revision":"checked-2026-12-14-org-policy","note":"公開版GPT-6.3 Astraの前回確認を再照合。この探索範囲ではより新しい対象モデルの一次発表を確認できなかった。"}]
+  },
+  "applications": {
+    "queries": ["site:learn.chatgpt.com/docs hooks Codex requirements.toml managed hooks cloud orchestration precedence AGENTS December 2026", "site:antigravity.google/docs hooks global workspace Remote Agents policies December 2026"],
+    "findings": [
+      {"url":"https://learn.chatgpt.com/docs/hooks","revision":"checked-2026-12-14-managed-hooks","note":"管理済みのローカルフックとクラウドGlobal MCPフックの適用範囲・障害時境界を確認。"},
+      {"url":"https://antigravity.google/docs/hooks/","revision":"checked-2026-12-14-organization-required","note":"Enterpriseのorganization-required PreToolUseが障害時停止する仕様を確認。通常のローカルフックは異常時継続。"}
+    ]
+  },
+  "methods": {
+    "queries": ["site:code.claude.com/docs managed hooks only managed settings settings cloud UserPromptSubmit policy"],
+    "findings": [
+      {"url":"https://code.claude.com/docs/en/hooks","revision":"checked-2026-12-14-managed-hooks","note":"下位のdisableAllHooksが管理フックを解除できない仕様とonFailureの最低版を確認。"},
+      {"url":"https://code.claude.com/docs/en/settings#settings-in-cloud-sessions","revision":"checked-2026-12-14-hosted-settings","note":"ホスト型の管理設定とワークステーション設定の配布境界を確認。"}
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "run_id": "ddf6d8a677da49288f6afa0a86b24aea",
+  "created_at_utc": "2026-12-14T11:03:31.540671+00:00",
+  "summary": "Capability discovery pilot, live input and recorded verification",
+  "git": {
+    "commit_sha": "2968c9c5fabe761fff3fb5b2724634b8855ecf1f",
+    "branch": "proposal/capability-discovery",
+    "dirty": true
+  },
+  "artifact_count": 11,
+  "missing_inputs": [],
+  "artifacts": [
+    {
+      "path": "scripts/capability_preflight.py",
+      "bytes": 14586,
+      "sha256": "9fff12dd242f8bcfc5e72531cb65061986c5b7bb827cffc63f68ceedfaf0336d"
+    },
+    {
+      "path": "scripts/test_capability_preflight.py",
+      "bytes": 7070,
+      "sha256": "8726d60ba6f363fa96a8ade2e66f12aed7e62abc7102e8b0c952fa5e8a5bbc01"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/README.md",
+      "bytes": 4799,
+      "sha256": "d3d05775acea70c86a43ad770eff0224fdf2f5059dd9a113258ecdf9c4ff16ce"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/live-run.log",
+      "bytes": 717,
+      "sha256": "f3ad9866033b6d6e3278ff2abcb77573e615c38cbc37ff3395ade8578131f7a3"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/live_check.py",
+      "bytes": 2940,
+      "sha256": "8982649832d7892b9200c50b846ad396c14a13ba196a6ab9e362da84d71d5a3c"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/search-receipt.json",
+      "bytes": 3438,
+      "sha256": "fc0c29a58ef4fc48de6c7e25781f53d834687cbb22d7c4ebf06b4b347d0658a8"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/verification.log",
+      "bytes": 1385,
+      "sha256": "60642cfe8d0488724b37f1a4e2d59104b8e42513b796d83df03831fafd848854"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/initial-search.md",
+      "bytes": 6048,
+      "sha256": "405b0171a7b677deb44f914ca7125acbd29352f2f5d1311fa0c01855c3017d22"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/comparison-design.md",
+      "bytes": 1541,
+      "sha256": "87526c6a324b2fbc94da2ecdfa1bce3fb08298192a637051b993db2fb2ee814b"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/comparison-answers.md",
+      "bytes": 6598,
+      "sha256": "3484f96b8e84104bddeff9272be72a54501f74cba7b0f19e038a820ee8c285e1"
+    },
+    {
+      "path": "experiments/20261214-capability-discovery/evidence/comparison-results.md",
+      "bytes": 1995,
+      "sha256": "0b4ea1de1b47515a665e20c14325e7e3c858bfda05379da236d257b9feefa245"
+    }
+  ],
+  "idempotency_sha256": "0ac9cd98557be390f4408b065a258d877b802570b44f0a9159da8614dfd8006b"
+}

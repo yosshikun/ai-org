@@ -1,0 +1,8 @@
+unbound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 2}]
+unbound process_exit 0
+probe review ef0ad392aad94c0b9fc4ca2914743590
+record_exit 0
+bound failure provider usage limit (account details omitted)
+bound failure provider usage limit (account details omitted)
+bound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 0}]
+bound process_exit 1

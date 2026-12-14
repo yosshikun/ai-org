@@ -11,6 +11,8 @@
 
 あわせて、リモート強制力（GitHub Ruleset）の稼働状況を確認してください（`gh api repos/yosshikun/ai-org/rulesets`）。`governance/HUMAN_SETUP.md` の人間側設定が完了していない場合、ローカル実行の `gate.py` は **非権威の事前チェック** として扱い、リモート強制力が稼働中であると主張しないこと（M7）。
 
+[外部能力探索の着手前確認](org/CAPABILITY_DISCOVERY.md) は全組織の必須規則。現在・将来の全案件・役割・セッション・実行環境で、新規課題の実作業前に実行する。同一課題の委譲では課題IDと確認IDを渡す。個別指示や自己判断で規則を変更・免除する権限はない。未確認はHOLD。
+
 ## 2. 変更してはいけないパス・厳格ルール（`gate.py` で機械判定）
 - **人間専用パス（変更・追加・削除・chmod すべて FAIL）:**
   `CHARTER.md`, `governance/*`, `.github/*`, `.gitmodules`, `.gitattributes`, `CODEOWNERS`, `docs/CODEOWNERS`

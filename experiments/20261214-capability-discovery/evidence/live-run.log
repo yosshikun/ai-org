@@ -1,0 +1,13 @@
+project-a begin exit=1 phase=review seconds=0.891
+live sources: openai,anthropic,google,github run_id: ddf6d8a677da49288f6afa0a86b24aea
+project-a run exit=2 phase=— seconds=0.041
+project-a record exit=0 phase=ready seconds=0.044
+project-b begin exit=0 phase=ready seconds=0.043
+project-b run exit=0 phase=— seconds=0.057
+project-b run exit=2 phase=— seconds=0.047
+project-b begin exit=1 phase=review seconds=1.879
+project-b run exit=2 phase=— seconds=0.065
+project-b close exit=0 phase=closed seconds=0.044
+project-a run exit=2 phase=— seconds=0.042
+project-a show exit=0 phase=closed seconds=0.042
+shared confirmation reused; separate task and closed task held; 13 first-seen revisions; history reconciled

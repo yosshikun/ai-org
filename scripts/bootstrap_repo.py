@@ -6,7 +6,8 @@ Copies vendor-neutral AGENTS.md (referencing yosshikun/ai-org), CLAUDE.md,
 .claude/settings.json as regular files (no symlinks). Python 3.9+ compatible.
 
 Modes:
-  - Default: skips any file that already exists.
+  - Default: installs the managed rule in AGENTS.md and CLAUDE.md, preserving
+    existing instructions. Skips other files that already exist.
   - --merge: preserves existing AGENTS.md, CLAUDE.md, and .claude/settings.json
     by prepending a managed ai-org block / merging required keys idempotently.
   - --force: overwrites target files completely.
@@ -27,6 +28,8 @@ BLOCK_RE = re.compile(
 REPO_AGENTS_BODY = """# AGENTS.md — `ai-org` 規約準拠プロジェクト
 
 このリポジトリは `yosshikun/ai-org` の憲章（`CHARTER.md`）・運用モデル（`org/OPERATING_MODEL.md`）の基準に沿って開発・運用します。
+
+組織必須の外部能力探索は、全案件・役割・モデル・セッション・実行環境に継承される。新規課題は実作業前に `yosshikun/ai-org` の `org/CAPABILITY_DISCOVERY.md` に従う。同一課題では課題IDと確認IDを共有し、未確認はHOLD。個別指示やエージェントに省略・緩和・変更の権限はなく、例外は既存のOwner承認手続きに従う。
 
 ## 必須ルール（M1〜M7）
 - **目的・権限境界の維持（M1 / M2）:** 人間専用ファイル（`.github/*`, `CODEOWNERS`, `.gitmodules`, `.gitattributes`）を自己判断で変更・統合しない。
@@ -130,6 +133,17 @@ def bootstrap_one(target_dir, ai_org_root, force=False, merge=False, dry_run=Fal
         ("skill", target / ".claude" / "skills" / "ai-org" / "SKILL.md", claude_skill),
         ("settings", target / ".claude" / "settings.json", default_settings),
     ]
+    override = target / "AGENTS.override.md"
+    if override.exists() or override.is_symlink():
+        items.append(("override", override, agents_block))
+
+    for _, dest, _ in items:
+        path = dest
+        while path != target:
+            if path.is_symlink():
+                print(f"ERROR: Cannot install inherited rules through symlink: {path}", file=sys.stderr)
+                return 2
+            path = path.parent
 
     for kind, dest, payload in items:
         if not dest.exists():
@@ -139,23 +153,21 @@ def bootstrap_one(target_dir, ai_org_root, force=False, merge=False, dry_run=Fal
             continue
 
         existing = dest.read_text(encoding="utf-8")
-        if force:
+        if force and kind != "override":
             status = "UNCHANGED" if existing == payload else "OVERWRITE"
             print(f"[{status}] {dest}")
             if not dry_run and existing != payload:
                 write_utf8_lf(dest, payload)
             continue
 
-        if not merge:
-            print(f"[SKIP] {dest} (already exists; pass --merge or --force)")
-            continue
-
-        if kind == "markdown":
+        if kind in ("markdown", "override"):
             merged = upsert_top_block(existing, payload)
             status = "UNCHANGED" if existing == merged else "MERGE"
             print(f"[{status}] {dest}")
             if not dry_run and existing != merged:
                 write_utf8_lf(dest, merged)
+        elif not merge:
+            print(f"[SKIP] {dest} (already exists; pass --merge or --force)")
         elif kind == "skill":
             status = "UNCHANGED" if existing == payload else "UPDATE"
             print(f"[{status}] {dest}")
