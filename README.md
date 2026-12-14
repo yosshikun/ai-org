@@ -29,16 +29,18 @@
 - ローカル事前ゲート（非権威 — **内部で信頼済み `origin/main` または `main` を一時展開し、そちらの `governance/gate.py` を起動**）:
   `python3 -B scripts/check_gate.py`
 - ゲート＆スクリプト自己試験:
-  `python3 -B -m unittest governance/test_gate.py scripts/test_scripts.py -v`
+  `python3 -B -m unittest governance/test_gate.py -v` と `python3 -B -m unittest discover -s scripts -v`
 
 ## 全案件・全環境で `ai-org` を最優先適用する（PC 共通設定）
 - **1 コマンド導入（Claude Code / Codex CLI / Antigravity ローカル共通）:**
   `python3 -B scripts/install_global_rules.py`（または `bash scripts/install_global_rules.sh`）
   - 既存の個人設定を保持したまま、`~/.claude/CLAUDE.md`・`~/.codex/AGENTS.md`・`~/.gemini/config/rules/ai-org-global.md` の先頭へ最優先ルール（`templates/GLOBAL_RULE.md`）を挿入し、各ツールのグローバルスキルも配置します（`--check` で確認、`--uninstall` で安全解除、`--targets all` で Gemini CLI `~/.gemini/GEMINI.md` にも対応）。
-- **Antigravity Web / クラウド画面・Codex Web 等:** `templates/GLOBAL_RULE.md` の内容を各画面のグローバルルール欄へそのまま貼り付けます。
+- **ホスト型クライアント:** 環境で提供される管理設定を使って共通規則を継承させ、独立検証で着手前の停止を確認します。環境ごとの前提は [外部能力探索の配布手順](org/CAPABILITY_DISCOVERY.md#配布と強制範囲) を参照。
 - **別リポジトリへ規約を持ち込む場合:**
   `python3 -B scripts/bootstrap_repo.py /path/to/other-repo`
 
 > **強制力の境界（M7）:** グローバルルールは全案件で `ai-org` 経由を思い出させる入口の層であり、最終的な機械的強制力は `yosshikun/ai-org` 上の GitHub Ruleset と CI（`quality-gate`）が担います。
+
+新規課題の [外部能力探索](org/CAPABILITY_DISCOVERY.md) では、共有確認履歴、着手前の停止条件、ローカルクライアント用のフック設定例を確認できます。
 
 

@@ -59,7 +59,7 @@ def upsert_top_block(existing_text, managed_block):
     """Insert managed block at the very top, or replace it in place if present."""
     normalized = existing_text.replace("\r\n", "\n")
     if BEGIN_MARKER in normalized and END_MARKER in normalized:
-        updated = BLOCK_RE.sub(managed_block + "\n", normalized, count=1)
+        updated = BLOCK_RE.sub(lambda _: managed_block + "\n", normalized, count=1)
         return updated.rstrip("\n") + "\n"
     if not normalized.strip():
         return managed_block
@@ -78,6 +78,7 @@ def remove_managed_block(existing_text):
 
 def plan_targets(home_dir, repo_root, targets, include_skills):
     rule_body = load_global_rule(repo_root)
+    rule_body += f"\n\nこの端末の着手前確認手順: `{repo_root / 'org' / 'CAPABILITY_DISCOVERY.md'}`"
     managed_block = make_managed_block(rule_body)
 
     codex_skill_src = repo_root / ".agents" / "skills" / "ai-org" / "SKILL.md"
@@ -91,6 +92,9 @@ def plan_targets(home_dir, repo_root, targets, include_skills):
                 ops.append(("copy_skill", home_dir / ".claude" / "skills" / "ai-org" / "SKILL.md", claude_skill_src))
         elif t == "codex":
             ops.append(("upsert_rule", home_dir / ".codex" / "AGENTS.md", managed_block))
+            override = home_dir / ".codex" / "AGENTS.override.md"
+            if override.exists() or override.is_symlink():
+                ops.append(("upsert_rule", override, managed_block))
             if include_skills:
                 ops.append(("copy_skill", home_dir / ".agents" / "skills" / "ai-org" / "SKILL.md", codex_skill_src))
         elif t == "antigravity":
@@ -238,6 +242,10 @@ def main(argv=None):
     home_dir = pathlib.Path(args.home).expanduser().resolve() if args.home else pathlib.Path.home().resolve()
     repo_root = repo_root_from_script()
     ops = plan_targets(home_dir, repo_root, targets, include_skills=not args.no_skills)
+    for _, dest, _ in ops:
+        if dest.is_symlink():
+            print(f"ERROR: Cannot manage inherited rules through symlink: {dest}", file=sys.stderr)
+            return 2
 
     mode = "CHECK" if args.check else ("UNINSTALL" if args.uninstall else "INSTALL")
     suffix = " (dry-run)" if args.dry_run else ""

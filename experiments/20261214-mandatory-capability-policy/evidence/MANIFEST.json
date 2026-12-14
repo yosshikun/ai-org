@@ -1,0 +1,85 @@
+{
+  "run_id": "668e5f90ae634e97ac9d87197495d517",
+  "created_at_utc": "2026-12-14T17:17:34.517251+00:00",
+  "summary": "Mandatory capability discovery and isolated Codex native evidence; published projection with local profile and quota details omitted",
+  "git": {
+    "commit_sha": "2968c9c5fabe",
+    "branch": "rollout/capability-discovery",
+    "dirty": true
+  },
+  "artifact_count": 14,
+  "missing_inputs": [],
+  "artifacts": [
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/README.md",
+      "bytes": 5356,
+      "sha256": "0de0aebbfccbb5f456ed571c60984999a8c0884754ee890ba22e88c901a40d2f"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/owner-adoption.md",
+      "bytes": 3420,
+      "sha256": "7b03017b233e1365d172f70de51c50cfff42c72b1a5cd7a9225940491b2b1531"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/codex-native-resumed.log",
+      "bytes": 323,
+      "sha256": "b9486fb9b9bbe44bc19eeea143a935386a162f7d7f25e4581b492ee30bbe56e3"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/codex-native-tool.log",
+      "bytes": 432,
+      "sha256": "4bea756af5443be8c323e2fab206de0ecbbff98bb392717865cfa54f47f03301"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/codex-native.log",
+      "bytes": 366,
+      "sha256": "c491fa4856efa3cf796be63afa5da018a08d17ca7b150add48e4607d657cb567"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/codex-native.py",
+      "bytes": 5071,
+      "sha256": "6b2ecf3228a4a97487dcf907c08d112843a28d4a1643e86705e7dca16b348b46"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/independent-review.md",
+      "bytes": 1326,
+      "sha256": "57242627b5a9f618ed312f60eea6e9d6b66172934358ec81b5139ae8c012ad8c"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/prior-cli-regression.log",
+      "bytes": 717,
+      "sha256": "533528f5cfe31d49255e5e0c112ce859cb1cc8c850296b8cdda803850a9a67f8"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/resumed-discovery.md",
+      "bytes": 2246,
+      "sha256": "87fed5fabb2c515614015f6f8ae91aafde95dd357fad6864008fdc83fe324a24"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/search-receipt.json",
+      "bytes": 1825,
+      "sha256": "81f5ea9aadf82624ffe10c230f0b9449ca772b5059842dc6fb4561314058b60c"
+    },
+    {
+      "path": "experiments/20261214-mandatory-capability-policy/evidence/verification.log",
+      "bytes": 1177,
+      "sha256": "8ba942532855e5fd0620982ad6a4ff56c352db3eb195cd90566f0301ab30a94e"
+    },
+    {
+      "path": "scripts/capability_preflight.py",
+      "bytes": 18068,
+      "sha256": "650ba2a5c9c9d9e4d338d7bb7a507aa2fa9642298f414200d926658764c0d3bc"
+    },
+    {
+      "path": "scripts/test_capability_preflight.py",
+      "bytes": 11773,
+      "sha256": "7d41790f555d9cb360d0e8bf32a08bfef5ef828e36bbb603cf4c1df629ebcbbf"
+    },
+    {
+      "path": "org/CAPABILITY_DISCOVERY.md",
+      "bytes": 10426,
+      "sha256": "204441754a2811f449b3640a9e1ba58672535130dbc8a319e065d4ccf67353b4"
+    }
+  ],
+  "idempotency_sha256": "144079c84befe80a79ccdc872ec71ea48ea335a1c7aec784855893d2e864d94c"
+}

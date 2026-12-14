@@ -1,0 +1,29 @@
+Local script regression
+Ran 18 tests in 2.599s
+OK
+test_exit=0
+
+Isolated installer / bootstrap
+{"fresh_profile_rule_files":4,"fresh_project":true,"existing_override_preserved":true,"existing_override_reapply_sha_equal":true,"new_project_skill_entries":2,"exit":0}
+
+Actual local install status
+== ai-org global rules CHECK (home=<local-profile>, targets=claude,codex,antigravity) ==
+[OUTDATED] <local-profile>/.claude/CLAUDE.md
+[OUTDATED] <local-profile>/.codex/AGENTS.md
+[OUTDATED] <local-profile>/.gemini/config/rules/ai-org-global.md
+installed_rules_check_exit=1
+
+Trusted repository pre-check
+ERROR: Docker unavailable (docker CLI not installed). Start Docker or pass --sandbox none for policy-only/unsandboxed local check.
+docker_check_exit=1
+[local pre-check (non-authoritative)] base=origin/main (2968c9c5fabe) sandbox=none
+## Quality gate v0.2: **PASS** (sandbox=none)
+
+changed: +23 ~11 -0
+
+- PASS `projects/jp-holidays/acceptance/cases.jsonl`: 397/397 (base 1.0, min 1.0, 0.024s)
+policy_check_exit=0
+
+Remote read-only
+{"enforcement":"active","name":"ai-org-independent-gate","target":"branch"}
+{"enforcement":"active","name":"ai-org-protect-release-tags","target":"tag"}

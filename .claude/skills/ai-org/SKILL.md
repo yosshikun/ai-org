@@ -15,6 +15,8 @@ Read these four files in order before making plans or edits:
 
 Check remote enforcement status (`gh api repos/yosshikun/ai-org/rulesets`). If no active Rulesets exist yet, explicitly treat local `gate.py` runs as **non-authoritative pre-checks** and never claim remote enforcement is active (M7).
 
+For every new objective, follow the mandatory organization-wide discovery rule in `org/CAPABILITY_DISCOVERY.md` before substantive work. A new role, model, process, or session continuing the same objective uses the same current task and confirmation IDs. Apply HOLD when confirmation is missing. Only the Owner may approve exceptions or rule changes.
+
 ## 2. Role Isolation via Claude Code Subagents
 Use the project subagents defined in `.claude/agents/` (backed by `org/roles/`):
 - `verifier` — Pre-implementation acceptance case creation (primary-source first; never lock unverified guesses) and post-implementation Docker-isolated adversarial review.

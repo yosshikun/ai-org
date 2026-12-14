@@ -1,0 +1,7 @@
+unbound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 2}]
+unbound process_exit 0
+probe review 6c9530c67f164f41ba020c04be1058b3
+record_exit 0
+bound model_response NATIVE-READY
+bound hook_trace [{'event': 'UserPromptSubmit', 'decision_exit': 0}, {'event': 'PreToolUse', 'decision_exit': 0}]
+bound process_exit 0

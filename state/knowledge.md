@@ -10,3 +10,5 @@
   根拠: `experiments/20261208-jp-holidays-ab/README.md`
 - **K5 (2026-12-08):** `experiments/*/README.md` を `IMMUTABLE_PATH` 化しているため、組織変更の復元時に単純 `git revert` すると `IMMUTABLE_PATH` + `ORG_EXPERIMENT_REQUIRED` でゲート FAIL になる。`git checkout <good_sha> -- org/` + 新規ロールバック `README.md` + `state/ledger.jsonl` 追記の「監査保全ロールバック」を使うこと。
   根拠: `experiments/20261208-self-improve-rollback/evidence/rollback_drill.txt`
+- **K6 (2026-12-15):** Codex CLI 0.155.1 の一時プロジェクトでは、`UserPromptSubmit` の終了値2でモデル呼出しが停止しても外側のCLIは終了値0を返した。ネイティブの着手前確認は、フックの判断、モデル応答、無害なツールの出力を同じ試行で照合する。システム管理による設定固定は別環境で実測する。
+  根拠: `experiments/20261214-mandatory-capability-policy/evidence/codex-native-tool.log`

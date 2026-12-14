@@ -1,0 +1,33 @@
+Script tests on Python 3.9.6
+Ran 13 tests in 1.468s
+OK
+script_tests_exit=0
+
+Native CLI observations
+codex-cli 0.155.1: gpt-6.2-sol and gpt-6.3-astra: model_not_in_accessible_catalog; exit=1
+gpt-6-luna: code 0; HOOK-CONTEXT-ABSENT
+Test-only pre-vetted temporary project hook run: code 0; hook-trace handler did not run
+Claude Code 2.1.247: loggedIn=false; native event unverified
+Antigravity local app / CLI unavailable at standard locations; native event unverified
+
+Rollback in isolated home
+{"result":"byte-exact restore","files_restored":4,"baseline_install_exit":0,"pilot_install_exit":0,"restore_exit":0}
+
+Repository guard
+ERROR: Docker unavailable (docker CLI not installed). Start Docker or pass --sandbox none for policy-only/unsandboxed local check.
+default_gate_exit=1
+[local pre-check (non-authoritative)] base=origin/main (2968c9c5fabe) sandbox=none
+## Quality gate v0.2: **PASS** (sandbox=none)
+
+changed: +13 ~8 -0
+
+- PASS `projects/jp-holidays/acceptance/cases.jsonl`: 397/397 (base 1.0, min 1.0, 0.021s)
+policy_only_gate_exit=0
+'rule': 'NO_DOCKER', 'path': '.', 'detail': 'docker unavailable; refusing unsandboxed run'}
+Ran 24 tests in 0.909s
+FAILED (failures=24)
+
+Remote read-only check
+{"enforcement":"active","name":"ai-org-independent-gate","target":"branch"}
+{"enforcement":"active","name":"ai-org-protect-release-tags","target":"tag"}
+["independent-quality-gate"]
